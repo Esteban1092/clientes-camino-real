@@ -1,0 +1,2492 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Clientes · Camino Real Polanco</title>
+<style>
+:root{
+  --verde-950:#041a14; --verde-900:#06231c; --verde-800:#0a3428; --verde-700:#0f4a38;
+  --verde-500:#177a5b; --verde-ok:#1d9e6c; --marfil:#f4efe2; --marfil-70:rgba(244,239,226,.72);
+  --marfil-50:rgba(244,239,226,.5); --laton:#c6a15b; --laton-claro:#e3c98f;
+  --rojo:#e0655a; --vidrio:rgba(244,239,226,.07); --vidrio-borde:rgba(244,239,226,.16);
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--marfil);min-height:100dvh;overflow-x:hidden;
+  background:
+    radial-gradient(1100px 700px at 85% -10%,#14503d 0%,transparent 55%),
+    radial-gradient(900px 650px at -15% 110%,#0d4030 0%,transparent 55%),
+    linear-gradient(160deg,var(--verde-800) 0%,var(--verde-900) 45%,var(--verde-950) 100%);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--laton);color:var(--verde-950)}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--laton-claro);outline-offset:2px}
+
+/* ---------- fondo vivo ---------- */
+.orbes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orbe{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.orbe.a{width:480px;height:480px;left:-140px;top:-120px;background:radial-gradient(circle,#2a8a66,transparent 65%);animation:flota1 22s ease-in-out infinite alternate}
+.orbe.b{width:420px;height:420px;right:-120px;top:22%;background:radial-gradient(circle,rgba(198,161,91,.75),transparent 65%);animation:flota2 26s ease-in-out infinite alternate}
+.orbe.c{width:360px;height:360px;left:32%;bottom:-180px;background:radial-gradient(circle,#1c6b4e,transparent 65%);animation:flota1 30s ease-in-out infinite alternate-reverse}
+@keyframes flota1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,70px) scale(1.15)}}
+@keyframes flota2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-80px,90px) scale(.95)}}
+.arcos{position:fixed;inset:auto -60px -40px auto;width:min(560px,90vw);opacity:.14;pointer-events:none;z-index:0}
+.grano{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.envoltura{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:26px 20px 90px}
+
+/* ---------- marca ---------- */
+.marca{display:flex;align-items:center;gap:14px;animation:entra .8s cubic-bezier(.2,.8,.2,1) both}
+.marca .sello{width:46px;height:46px;flex:none;border:1px solid rgba(198,161,91,.65);border-radius:50%;
+  display:grid;place-items:center;background:rgba(244,239,226,.05);backdrop-filter:blur(8px)}
+.marca .sello svg{width:24px;height:24px}
+.marca p{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--laton-claro)}
+.marca h1{font-family:var(--serif);font-weight:400;font-size:1.28rem;letter-spacing:.02em;line-height:1.15}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- vidrio líquido ---------- */
+.vidrio{
+  background:linear-gradient(145deg,rgba(244,239,226,.13),rgba(244,239,226,.045) 55%,rgba(244,239,226,.09));
+  border:1px solid var(--vidrio-borde);border-radius:26px;
+  backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 24px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05);
+  position:relative;
+}
+.vidrio::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%);opacity:.7}
+
+/* ---------- acceso ---------- */
+#vista-acceso{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center;margin-top:34px}
+#vista-acceso>*,.rejilla>*,.dos-col>*{min-width:0}
+.tarjeta-acceso{width:100%;max-width:560px;justify-self:end}
+.hero{animation:entra .9s .08s cubic-bezier(.2,.8,.2,1) both}
+.hero .linea{width:64px;height:1px;background:linear-gradient(90deg,var(--laton),transparent);margin-bottom:22px}
+.hero h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,5.4vw,4.1rem);line-height:1.06;letter-spacing:.005em}
+.hero h2 em{font-style:italic;color:var(--laton-claro)}
+.hero p{margin-top:20px;font-size:1.06rem;line-height:1.65;color:var(--marfil-70);max-width:46ch}
+.hero ul{list-style:none;margin-top:30px;display:grid;gap:14px}
+.hero li{display:flex;gap:13px;align-items:flex-start;color:var(--marfil-70);line-height:1.5;font-size:.98rem}
+.hero li svg{width:20px;height:20px;flex:none;margin-top:2px}
+.hero li strong{color:var(--marfil);font-weight:600}
+
+.tarjeta-acceso{padding:30px 30px 26px;animation:entra .9s .16s cubic-bezier(.2,.8,.2,1) both}
+.pestanas{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(4,26,20,.45);
+  border:1px solid var(--vidrio-borde);border-radius:999px;padding:5px;margin-bottom:26px}
+.pestanas .indicador{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;
+  background:linear-gradient(145deg,rgba(244,239,226,.22),rgba(244,239,226,.1));
+  border:1px solid rgba(244,239,226,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.3);
+  transition:transform .5s cubic-bezier(.65,.05,.2,1.2)}
+.pestanas.registro .indicador{transform:translateX(100%)}
+.pestanas button{position:relative;z-index:1;background:none;border:0;color:var(--marfil-70);
+  padding:12px 8px;font-size:.95rem;font-weight:600;border-radius:999px;transition:color .3s;min-height:44px}
+.pestanas button.activa{color:var(--marfil)}
+
+.form-acceso{display:none}
+.form-acceso.activa{display:block;animation:entra .55s cubic-bezier(.2,.8,.2,1) both}
+.form-acceso h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;margin-bottom:6px}
+.form-acceso .sub{color:var(--marfil-70);font-size:.94rem;line-height:1.55;margin-bottom:22px}
+
+.campo{margin-bottom:18px}
+.campo label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--laton-claro);margin-bottom:9px}
+.campo .ayuda{font-size:.85rem;color:var(--marfil-50);margin-top:8px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:400}
+.entrada{width:100%;background:rgba(4,26,20,.5);border:1px solid var(--vidrio-borde);border-radius:16px;
+  color:var(--marfil);font-size:1.05rem;padding:15px 17px;min-height:54px;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.06);
+  transition:border-color .25s,box-shadow .25s,background .25s}
+.entrada::placeholder{color:rgba(244,239,226,.35)}
+.entrada:focus{outline:none;border-color:rgba(227,201,143,.75);background:rgba(4,26,20,.68);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 0 0 4px rgba(198,161,91,.16)}
+select.entrada{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e3c98f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+
+/* ---------- cajitas OTP ---------- */
+.otp{display:flex;gap:9px;transition:gap .55s cubic-bezier(.65,.05,.2,1)}
+.otp input{
+  flex:1 1 0;width:0;min-width:0;height:66px;text-align:center;font-size:1.7rem;font-weight:600;color:var(--marfil);
+  background:linear-gradient(160deg,rgba(244,239,226,.14),rgba(244,239,226,.04));
+  border:1px solid var(--vidrio-borde);border-radius:17px;caret-color:var(--laton-claro);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px rgba(0,0,0,.28);
+  transition:all .55s cubic-bezier(.65,.05,.2,1);padding:0}
+.otp input:focus{outline:none;border-color:rgba(227,201,143,.85);transform:translateY(-3px) scale(1.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 30px rgba(0,0,0,.35),0 0 0 4px rgba(198,161,91,.15)}
+.otp input.llena{border-color:rgba(227,201,143,.55);background:linear-gradient(160deg,rgba(227,201,143,.2),rgba(244,239,226,.06))}
+.otp.unido{gap:0}
+.otp.unido input{background:linear-gradient(160deg,#23b57a,#12805a);color:#fff;border-color:#23b57a;border-radius:0;
+  box-shadow:0 14px 34px rgba(18,128,90,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+.otp.unido input:first-child{border-radius:17px 0 0 17px}
+.otp.unido input:last-child{border-radius:0 17px 17px 0}
+.otp.error input{border-color:var(--rojo);color:#ffb3ab;background:rgba(224,101,90,.13)}
+.otp.sacudir{animation:sacudida .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes sacudida{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.otp.pulso input{animation:pulso .45s ease both}
+.otp.pulso input:nth-child(2){animation-delay:.05s}.otp.pulso input:nth-child(3){animation-delay:.1s}
+.otp.pulso input:nth-child(4){animation-delay:.15s}.otp.pulso input:nth-child(5){animation-delay:.2s}
+.otp.pulso input:nth-child(6){animation-delay:.25s}
+@keyframes pulso{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* ---------- botones ---------- */
+.btn{position:relative;overflow:hidden;border:0;border-radius:999px;font-weight:650;font-size:1rem;
+  padding:16px 28px;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .2s,box-shadow .25s,opacity .25s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn-oro{background:linear-gradient(150deg,var(--laton-claro),var(--laton) 55%,#a97f3d);color:#241a08;
+  box-shadow:0 14px 32px rgba(198,161,91,.32),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-oro:hover:not([disabled]){transform:translateY(-2px);box-shadow:0 20px 40px rgba(198,161,91,.4),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn-oro::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .65s ease}
+.btn-oro:hover:not([disabled])::after{left:120%}
+.btn-vidrio{background:rgba(244,239,226,.09);color:var(--marfil);border:1px solid var(--vidrio-borde);
+  backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-vidrio:hover:not([disabled]){background:rgba(244,239,226,.16);transform:translateY(-2px)}
+.btn-peligro{background:rgba(224,101,90,.14);color:#ffb3ab;border:1px solid rgba(224,101,90,.45)}
+.btn-peligro:hover:not([disabled]){background:rgba(224,101,90,.24)}
+.btn-ancho{width:100%}
+.btn-chico{padding:11px 20px;min-height:44px;font-size:.92rem}
+.girando{width:19px;height:19px;flex:none;border-radius:50%;border:2.5px solid rgba(36,26,8,.3);
+  border-top-color:#241a08;animation:gira .7s linear infinite}
+.btn-vidrio .girando,.btn-peligro .girando{border-color:rgba(244,239,226,.3);border-top-color:var(--marfil)}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+.casilla{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--vidrio-borde);
+  border-radius:16px;background:rgba(4,26,20,.35);margin-bottom:12px;cursor:pointer;transition:border-color .25s,background .25s}
+.casilla:hover{border-color:rgba(227,201,143,.5)}
+.casilla input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--verde-ok);cursor:pointer}
+.casilla span{font-size:.93rem;line-height:1.55;color:var(--marfil-70)}
+.casilla a{color:var(--laton-claro);text-underline-offset:3px}
+.aviso-form{display:none;border-radius:15px;padding:13px 16px;font-size:.93rem;line-height:1.55;margin-bottom:16px}
+.aviso-form.malo{display:block;background:rgba(224,101,90,.14);border:1px solid rgba(224,101,90,.45);color:#ffc9c2;animation:entra .4s both}
+.aviso-form.bueno{display:block;background:rgba(29,158,108,.16);border:1px solid rgba(29,158,108,.5);color:#b9f0d6;animation:entra .4s both}
+.legal-pie{margin-top:22px;text-align:center;font-size:.88rem;color:var(--marfil-50);line-height:1.7}
+.legal-pie button{background:none;border:0;color:var(--laton-claro);font-size:.88rem;text-decoration:underline;
+  text-underline-offset:3px;padding:8px 4px;min-height:36px}
+
+/* ---------- panel ---------- */
+#vista-panel{display:none;margin-top:30px}
+#vista-panel.visible{display:block;animation:entra .7s cubic-bezier(.2,.8,.2,1) backwards}
+.saludo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.saludo h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12}
+.saludo h2 em{font-style:italic;color:var(--laton-claro)}
+.saludo p{color:var(--marfil-70);margin-top:7px;line-height:1.55}
+.nav-secciones{display:flex;gap:9px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-secciones::-webkit-scrollbar{display:none}
+.nav-secciones button{flex:none;border:1px solid var(--vidrio-borde);background:rgba(244,239,226,.06);color:var(--marfil-70);
+  border-radius:999px;padding:12px 21px;font-size:.96rem;font-weight:600;min-height:48px;backdrop-filter:blur(12px);
+  transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.nav-secciones button:hover{color:var(--marfil);background:rgba(244,239,226,.12)}
+.nav-secciones button.activa{background:linear-gradient(150deg,var(--laton-claro),var(--laton));color:#241a08;
+  border-color:transparent;box-shadow:0 12px 28px rgba(198,161,91,.35);transform:translateY(-2px)}
+.seccion{display:none}
+.seccion.activa{display:block;animation:entra .55s cubic-bezier(.2,.8,.2,1) backwards}
+.rejilla{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:22px;align-items:start}
+.panel-tarjeta{padding:27px}
+.panel-tarjeta h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-bottom:6px}
+.panel-tarjeta .sub{color:var(--marfil-70);line-height:1.6;font-size:.96rem;margin-bottom:22px}
+.dos-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}
+
+/* destinos */
+.buscador{margin-bottom:8px}
+.buscador-caja{position:relative}
+.buscador-caja svg{position:absolute;left:14px;top:50%;width:16px;height:16px;transform:translateY(-50%);
+  color:var(--laton-claro);opacity:.85;pointer-events:none}
+#buscar-destino{border-radius:999px;padding:8px 16px 8px 38px;min-height:40px;font-size:.9rem;
+  background:linear-gradient(145deg,rgba(244,239,226,.11),rgba(244,239,226,.045));
+  border-color:rgba(244,239,226,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.16);
+  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+#buscar-destino:focus{background:linear-gradient(145deg,rgba(244,239,226,.15),rgba(244,239,226,.06));
+  border-color:rgba(227,201,143,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 4px rgba(198,161,91,.13)}
+#buscar-destino::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:18px;height:18px;cursor:pointer;
+  background:linear-gradient(45deg,transparent 44%,rgba(244,239,226,.65) 44%,rgba(244,239,226,.65) 56%,transparent 56%),
+  linear-gradient(-45deg,transparent 44%,rgba(244,239,226,.65) 44%,rgba(244,239,226,.65) 56%,transparent 56%)}
+.lista-destinos{display:grid;gap:2px;max-height:238px;overflow-y:auto;padding:4px;border-radius:18px;scroll-behavior:smooth;
+  background:linear-gradient(160deg,rgba(244,239,226,.085),rgba(244,239,226,.03));
+  border:1px solid rgba(244,239,226,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 16px 36px rgba(0,0,0,.18);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lista-destinos::-webkit-scrollbar{display:none;width:0;height:0}
+.destino{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;
+  background:transparent;border:1px solid transparent;border-radius:12px;padding:5px 12px;color:var(--marfil);
+  transition:background .25s,border-color .25s,transform .25s cubic-bezier(.2,.8,.2,1);min-height:44px;height:44px;cursor:pointer}
+.destino:hover{background:rgba(244,239,226,.075);border-color:rgba(244,239,226,.1)}
+.destino:active{transform:scale(.992)}
+.destino.elegido{border-color:rgba(227,201,143,.65);
+  background:linear-gradient(145deg,rgba(227,201,143,.96),rgba(198,161,91,.92));color:#241a08;
+  box-shadow:0 10px 24px rgba(198,161,91,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.destino .nombre{display:flex;align-items:center;gap:8px;min-width:0;font-weight:560;font-size:.86rem;line-height:1.2;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.destino .nombre::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;
+  background:rgba(227,201,143,.55);box-shadow:0 0 0 3px rgba(198,161,91,.1)}
+.destino.elegido .nombre::before{background:#241a08;box-shadow:0 0 0 4px rgba(36,26,8,.12)}
+.destino .desde{display:flex;align-items:baseline;gap:5px;flex:none;text-align:right;white-space:nowrap}
+.destino .desde small{font-size:.56rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--marfil-50)}
+.destino .desde b{font-weight:650;font-size:.86rem;letter-spacing:.01em;color:var(--laton-claro);font-variant-numeric:tabular-nums}
+.destino.elegido .desde small{color:rgba(36,26,8,.62)}
+.destino.elegido .desde b{color:#241a08}
+.lista-destinos .estado-vacio{padding:18px 14px;font-size:.88rem}
+.estado-vacio{text-align:center;padding:38px 20px;color:var(--marfil-70);line-height:1.65}
+.estado-vacio svg{width:44px;height:44px;margin:0 auto 14px;display:block;opacity:.75}
+.estado-vacio .btn{margin-top:16px}
+
+/* selectores en píldora */
+.pildoras{display:flex;flex-wrap:wrap;gap:9px}
+.pildoras button{border:1px solid var(--vidrio-borde);background:rgba(4,26,20,.4);color:var(--marfil-70);
+  border-radius:999px;padding:12px 19px;font-size:.95rem;font-weight:600;min-height:48px;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.pildoras button:hover{color:var(--marfil);border-color:rgba(227,201,143,.55)}
+.pildoras button.elegida{background:linear-gradient(150deg,#23b57a,#12805a);color:#fff;border-color:transparent;
+  box-shadow:0 10px 24px rgba(18,128,90,.42);transform:translateY(-2px)}
+.pildoras button .precio-mini{display:block;font-size:.78rem;font-weight:500;opacity:.85;margin-top:2px}
+
+/* resumen */
+.resumen{position:sticky;top:20px}
+.resumen .fila{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(244,239,226,.1);font-size:.96rem}
+.resumen .fila span{color:var(--marfil-50)}
+.resumen .fila b{font-weight:600;text-align:right}
+.precio-final{margin:20px 0 6px;text-align:center}
+.precio-final small{display:block;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--laton-claro);margin-bottom:6px}
+.precio-final .monto{font-family:var(--serif);font-size:clamp(2.3rem,5vw,3.1rem);line-height:1;color:var(--marfil)}
+.precio-final .nota{color:var(--marfil-50);font-size:.88rem;margin-top:9px;line-height:1.55}
+.resumen .btn{margin-top:18px}
+
+/* historial */
+.grupo-historial{margin-bottom:30px}
+.grupo-historial>h4{font-family:var(--serif);font-weight:400;font-size:1.28rem;margin-bottom:15px;
+  display:flex;align-items:center;gap:14px}
+.grupo-historial>h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(198,161,91,.55),transparent)}
+.tarjetas-historial{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.reserva{padding:21px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.reserva:hover{transform:translateY(-4px)}
+.reserva .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
+.reserva .titulo{font-family:var(--serif);font-size:1.22rem;line-height:1.3}
+.reserva .folio{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--marfil-50);margin-top:4px}
+.chip{flex:none;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 12px;border-radius:999px;border:1px solid}
+.chip.ok{color:#9fe8c6;border-color:rgba(29,158,108,.6);background:rgba(29,158,108,.15)}
+.chip.espera{color:var(--laton-claro);border-color:rgba(198,161,91,.6);background:rgba(198,161,91,.14)}
+.chip.mal{color:#ffb3ab;border-color:rgba(224,101,90,.55);background:rgba(224,101,90,.13)}
+.reserva dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.93rem;margin-bottom:17px}
+.reserva dt{color:var(--marfil-50)}
+.reserva dd{text-align:right;font-weight:560}
+.reserva .acciones{display:flex;gap:9px;flex-wrap:wrap}
+.reserva .acciones .btn{flex:1}
+
+/* cuenta */
+.bloque-cuenta{padding:25px;margin-bottom:18px}
+.bloque-cuenta h4{font-family:var(--serif);font-weight:400;font-size:1.28rem;margin-bottom:5px}
+.bloque-cuenta .sub{color:var(--marfil-70);font-size:.94rem;line-height:1.6;margin-bottom:19px}
+.interruptor-fila{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.interruptor{position:relative;width:64px;height:38px;flex:none;border-radius:999px;border:1px solid var(--vidrio-borde);
+  background:rgba(4,26,20,.55);transition:background .35s;padding:0}
+.interruptor::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(150deg,#fff8ea,var(--marfil));box-shadow:0 4px 12px rgba(0,0,0,.4);
+  transition:transform .4s cubic-bezier(.65,.05,.2,1.3)}
+.interruptor.encendido{background:linear-gradient(150deg,#23b57a,#12805a)}
+.interruptor.encendido::after{transform:translateX(26px)}
+.dato-fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px 0;border-bottom:1px solid rgba(244,239,226,.1)}
+.dato-fila:last-child{border-bottom:0}
+.dato-fila span{color:var(--marfil-50);font-size:.93rem}
+.dato-fila b{font-weight:600;word-break:break-all;text-align:right}
+
+/* modales */
+.fondo-modal{position:fixed;inset:0;z-index:60;background:rgba(2,14,10,.68);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:18px}
+.fondo-modal.abierto{display:flex;animation:desvanece .3s both}
+@keyframes desvanece{from{opacity:0}to{opacity:1}}
+.modal{width:min(640px,100%);max-height:min(86dvh,820px);display:flex;flex-direction:column;padding:0;overflow:hidden;
+  animation:subeModal .5s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes subeModal{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+.modal .cab-modal{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:23px 26px 15px}
+.modal .cab-modal h3{font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.cerrar-modal{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--vidrio-borde);
+  background:rgba(244,239,226,.08);color:var(--marfil);font-size:1.15rem;transition:all .25s}
+.cerrar-modal:hover{background:rgba(244,239,226,.18);transform:rotate(90deg)}
+.modal .cuerpo-modal{overflow-y:auto;padding:4px 26px 26px;line-height:1.7;color:var(--marfil-70);font-size:.97rem}
+.modal .cuerpo-modal h4{font-family:var(--serif);font-weight:400;color:var(--marfil);font-size:1.14rem;margin:21px 0 7px}
+.modal .cuerpo-modal h4:first-child{margin-top:4px}
+.modal .cuerpo-modal ul{margin:8px 0 8px 20px;display:grid;gap:6px}
+.modal .pie-modal{display:flex;gap:11px;flex-wrap:wrap;padding:17px 26px 24px;border-top:1px solid rgba(244,239,226,.1)}
+.modal .pie-modal .btn{flex:1}
+.exito-sello{width:76px;height:76px;margin:8px auto 18px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(150deg,#23b57a,#12805a);box-shadow:0 18px 40px rgba(18,128,90,.5),inset 0 2px 0 rgba(255,255,255,.45);
+  animation:late .7s cubic-bezier(.2,.9,.3,1.4) both}
+.exito-sello svg{width:36px;height:36px}
+@keyframes late{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.centrado{text-align:center}
+
+/* cookies + toast */
+#cookies{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:55;max-width:720px;margin:0 auto;padding:19px 21px;display:none;align-items:center;gap:17px;
+  animation:subeModal .6s .5s cubic-bezier(.2,.9,.25,1.1) both}
+#cookies.visible{display:flex}
+#cookies p{font-size:.92rem;line-height:1.6;color:var(--marfil-70)}
+#cookies p button{background:none;border:0;color:var(--laton-claro);text-decoration:underline;text-underline-offset:3px;
+  font-size:.92rem;padding:6px 2px;min-height:36px}
+#toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,90px);z-index:80;max-width:min(520px,calc(100vw - 32px));padding:15px 22px;border-radius:26px;
+  background:linear-gradient(150deg,rgba(20,80,61,.92),rgba(6,35,28,.94));border:1px solid rgba(227,201,143,.5);
+  backdrop-filter:blur(16px);box-shadow:0 20px 46px rgba(0,0,0,.5);font-size:.96rem;line-height:1.5;text-align:center;
+  opacity:0;transition:all .55s cubic-bezier(.2,.9,.25,1.15);pointer-events:none}
+#toast.visible{transform:translate(-50%,0);opacity:1}
+#cargando{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(4,26,20,.55);backdrop-filter:blur(8px)}
+#cargando.oculto{display:none}
+#cargando .caja{text-align:center;color:var(--marfil-70)}
+#cargando .anillo{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;
+  border:2px solid rgba(244,239,226,.18);border-top-color:var(--laton);animation:gira .8s linear infinite}
+footer.pie{margin-top:52px;text-align:center;color:var(--marfil-50);font-size:.88rem;line-height:1.8}
+footer.pie button{background:none;border:0;color:var(--laton-claro);font-size:.88rem;text-decoration:underline;
+  text-underline-offset:3px;padding:8px 4px;min-height:36px}
+
+
+/* ---------- nav píldora iPhone ---------- */
+.nav-secciones{position:sticky;top:14px;z-index:40;display:flex;gap:2px;overflow:visible;padding:6px;
+  margin:0 auto 26px;width:fit-content;max-width:100%;border-radius:999px;
+  background:linear-gradient(150deg,rgba(244,239,226,.16),rgba(10,52,40,.55) 60%,rgba(244,239,226,.08));
+  border:1px solid rgba(244,239,226,.28);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:0 22px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06)}
+.nav-secciones .nav-indicador{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;pointer-events:none;
+  background:linear-gradient(150deg,var(--laton-claro),var(--laton) 60%,#a97f3d);
+  box-shadow:0 10px 26px rgba(198,161,91,.45),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .55s cubic-bezier(.65,.05,.2,1.25),width .55s cubic-bezier(.65,.05,.2,1.25);opacity:0}
+.nav-secciones button{position:relative;z-index:1;flex:1 1 0;border:0;background:none;color:var(--marfil-70);
+  border-radius:999px;padding:9px 20px;font-size:.92rem;font-weight:650;min-height:52px;backdrop-filter:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:color .35s,transform .2s;white-space:nowrap}
+.nav-secciones button svg{width:21px;height:21px;transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.nav-secciones button:hover{color:var(--marfil);background:none}
+.nav-secciones button:active{transform:scale(.93)}
+.nav-secciones button.activa{background:none;color:#241a08;box-shadow:none;transform:none}
+.nav-secciones button.activa svg{transform:translateY(-1px) scale(1.12)}
+
+/* ---------- fecha traslado con color ---------- */
+.campo-fecha{position:relative}
+.campo-fecha .entrada{background:linear-gradient(145deg,rgba(23,122,91,.32),rgba(4,26,20,.55) 55%,rgba(198,161,91,.2));
+  border-color:rgba(227,201,143,.45);font-weight:600}
+.chips-rapidos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips-rapidos button{border:1px solid rgba(227,201,143,.4);background:rgba(198,161,91,.12);color:var(--laton-claro);
+  border-radius:999px;padding:9px 15px;font-size:.86rem;font-weight:650;min-height:40px;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.chips-rapidos button:hover{background:rgba(198,161,91,.28);color:var(--marfil);transform:translateY(-2px)}
+
+/* eventos */
+.eventos-cab{padding:27px;margin-bottom:20px}
+.eventos-cab h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:6px}
+.eventos-cab h3 em{font-style:italic;color:var(--laton-claro)}
+.eventos-cab .sub{color:var(--marfil-70);line-height:1.6;font-size:.96rem;margin-bottom:20px}
+.eventos-filtros{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+.eventos-filtros .buscador{flex:1 1 240px;margin-bottom:0}
+.rejilla-eventos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.evento{padding:21px;display:flex;flex-direction:column;gap:9px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.evento:hover{transform:translateY(-4px)}
+.evento .fecha-chip{align-self:flex-start;font-size:.78rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;
+  color:#241a08;background:linear-gradient(150deg,var(--laton-claro),var(--laton));border-radius:999px;padding:7px 13px;
+  box-shadow:0 8px 20px rgba(198,161,91,.35)}
+.evento h4{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.3}
+.evento .lugar{color:var(--marfil-70);line-height:1.55;font-size:.95rem;display:flex;gap:8px;align-items:flex-start}
+.evento .lugar svg{width:17px;height:17px;flex:none;margin-top:2px}
+.evento .tipo{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marfil-50)}
+.evento .btn{margin-top:auto}
+.eventos-mas{display:flex;justify-content:center;margin-top:24px}
+.eventos-cuenta{text-align:center;color:var(--marfil-50);font-size:.9rem;margin-top:13px}
+
+@media (max-width:900px){
+  #vista-acceso{grid-template-columns:1fr;gap:30px;margin-top:26px}
+  .hero h2{font-size:clamp(2.2rem,9vw,3rem)}
+  .rejilla{grid-template-columns:1fr}
+  .resumen{position:static}
+}
+@media (max-width:760px){
+  html{scroll-padding-bottom:130px}
+  .envoltura{padding-bottom:150px}
+  #vista-panel.visible .nav-secciones{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    top:auto;width:auto;margin:0;z-index:50}
+  .nav-secciones button{padding:8px 4px;font-size:.72rem;min-height:56px}
+  .nav-secciones button svg{width:22px;height:22px}
+  #cookies{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #toast{bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .rejilla-eventos{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .envoltura{padding:20px 15px 150px}
+  .tarjeta-acceso,.panel-tarjeta{padding:23px 19px}
+  .dos-col{grid-template-columns:1fr}
+  .otp{gap:6px}
+  .otp input{height:58px;font-size:1.45rem;border-radius:14px}
+  .otp.unido input:first-child{border-radius:14px 0 0 14px}
+  .otp.unido input:last-child{border-radius:0 14px 14px 0}
+  .tarjetas-historial{grid-template-columns:1fr}
+  #cookies{flex-direction:column;align-items:stretch;text-align:center}
+  .saludo .btn{width:100%}
+  .modal .pie-modal .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+.selector-fh{width:100%;text-align:left;padding:15px 16px;border-radius:18px;border:1px solid var(--vidrio-borde);background:linear-gradient(150deg,rgba(35,181,122,.16),rgba(244,239,226,.07) 55%,rgba(198,161,91,.14));color:var(--marfil);font-size:1rem;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s}
+.selector-fh:hover{transform:translateY(-1px);border-color:rgba(198,161,91,.6)}
+.selector-fh small{display:block;color:var(--marfil-50);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.panel-fh{margin-top:12px;padding:16px;border-radius:22px;border:1px solid var(--vidrio-borde);background:linear-gradient(160deg,rgba(35,181,122,.14),rgba(244,239,226,.06) 50%,rgba(198,161,91,.13));backdrop-filter:blur(16px);animation:entra .45s cubic-bezier(.2,.8,.2,1)}
+/* calendario liquid glass: rejilla real de 7 columnas */
+.panel-fh{overflow:hidden;background:linear-gradient(155deg,rgba(244,239,226,.14),rgba(244,239,226,.045) 52%,rgba(198,161,91,.12));border:1px solid rgba(227,201,143,.35);box-shadow:0 22px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%)}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cal-cab h4{font-family:var(--serif);font-weight:400;font-size:1.28rem;text-transform:capitalize;min-width:0}
+.cal-cab h4 em{font-style:italic;color:var(--laton-claro)}
+.cal-nav{display:flex;gap:9px;flex:none}
+.cal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(227,201,143,.5);background:linear-gradient(150deg,rgba(244,239,226,.16),rgba(244,239,226,.05));color:var(--laton-claro);font-size:1.65rem;line-height:1;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.cal-nav button:active{transform:scale(.92);background:rgba(198,161,91,.3)}
+.cal-nav button[disabled]{opacity:.28;cursor:not-allowed}
+.cal-semana,.cal-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:100%}
+.cal-semana{margin-bottom:7px}
+.cal-semana span{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--laton-claro);padding:4px 0}
+.cal-dias>span{aspect-ratio:1}
+.cal-dia{aspect-ratio:1;min-height:40px;width:100%;border-radius:14px;border:1px solid rgba(244,239,226,.1);background:linear-gradient(155deg,rgba(244,239,226,.1),rgba(244,239,226,.03));color:var(--marfil);font-size:.95rem;font-weight:600;display:grid;place-items:center;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .18s,background .2s,border-color .2s}
+.cal-dia:active{transform:scale(.93)}
+.cal-dia.hoy{border-color:rgba(227,201,143,.75);color:var(--laton-claro)}
+.cal-dia.elegido{background:linear-gradient(150deg,var(--laton-claro),var(--laton) 60%,#a97f3d);color:#241a08;border-color:rgba(255,248,234,.65);font-weight:800;box-shadow:0 10px 24px rgba(198,161,91,.38),inset 0 1px 0 rgba(255,255,255,.65)}
+.cal-dia[disabled]{opacity:.26;background:transparent;border-color:transparent;box-shadow:none;cursor:not-allowed}
+.rueda button{width:54px;height:46px;border-radius:16px;border-color:rgba(227,201,143,.4);background:linear-gradient(150deg,rgba(244,239,226,.15),rgba(244,239,226,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px rgba(0,0,0,.25)}
+@media (max-width:560px){.panel-fh{padding:15px 13px}.cal-semana,.cal-dias{gap:4px}.cal-dia{min-height:39px;border-radius:12px;font-size:.9rem}.cal-semana span{font-size:.64rem;letter-spacing:.02em}}
+.rueda-hora{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 6px}
+.rueda{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rueda button{width:48px;height:38px;border-radius:14px;border:1px solid var(--vidrio-borde);background:rgba(244,239,226,.08);color:var(--marfil);font-size:1.15rem;transition:transform .2s,background .2s}
+.rueda button:active{transform:scale(.92);background:rgba(198,161,91,.3)}
+.rueda output{font-family:var(--serif);font-size:2.1rem;min-width:64px;text-align:center;color:var(--laton-claro)}
+.rueda small{color:var(--marfil-50);letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
+.dos-puntos{font-family:var(--serif);font-size:2rem;color:var(--marfil-50)}
+
+
+/* ---------- asistente IA + credencial chofer ---------- */
+.ia-cab{padding:25px;margin-bottom:16px}
+.ia-cab h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;margin-bottom:6px}
+.ia-cab h3 em{font-style:italic;color:var(--laton-claro)}
+.ia-cab .sub{color:var(--marfil-70);line-height:1.6;font-size:.95rem}
+.ia-chat{padding:20px;display:flex;flex-direction:column;gap:13px;max-height:56dvh;overflow-y:auto;scrollbar-width:thin}
+.ia-msg{max-width:86%;padding:14px 17px;border-radius:22px;line-height:1.62;font-size:.96rem;animation:entra .4s cubic-bezier(.2,.8,.2,1) backwards}
+.ia-msg.bot{align-self:flex-start;background:rgba(4,26,20,.5);border:1px solid var(--vidrio-borde);border-bottom-left-radius:7px;color:var(--marfil)}
+.ia-msg.yo{align-self:flex-end;background:linear-gradient(150deg,var(--laton-claro),var(--laton));color:#241a08;border-bottom-right-radius:7px;font-weight:560}
+.ia-msg .ia-wa{display:inline-flex;margin-top:11px}
+.ia-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ia-chips button{border:1px solid rgba(227,201,143,.45);background:rgba(198,161,91,.12);color:var(--laton-claro);border-radius:999px;padding:10px 16px;font-size:.88rem;font-weight:650;min-height:42px;transition:all .3s}
+.ia-chips button:hover{background:rgba(198,161,91,.28);color:var(--marfil);transform:translateY(-2px)}
+.ia-enviar{display:flex;gap:10px}
+.ia-enviar .entrada{flex:1}
+
+/* ---------- Aura, asistente del Camino Real ---------- */
+.cami-bienvenida{padding:38px 25px 32px;margin-bottom:16px;text-align:center;overflow:hidden;position:relative}
+.cami-bienvenida::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(ellipse at 50% 0,rgba(227,201,143,.28),transparent 65%);pointer-events:none}
+.cami-orbe{--mx:0px;--my:0px;position:relative;width:150px;height:150px;margin:6px auto 20px;border-radius:50%;border:0;cursor:pointer;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(244,239,226,.95),rgba(227,201,143,.55) 26%,transparent 52%),
+    radial-gradient(circle at 78% 82%,rgba(198,161,91,.9),transparent 55%),
+    radial-gradient(circle at 18% 85%,rgba(35,181,122,.85),transparent 58%),
+    conic-gradient(from 210deg,#0f4a38,#177a5b,#c6a15b,#0a3428,#1d9e6c,#0f4a38);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 70px rgba(198,161,91,.45),inset 0 -18px 34px rgba(4,26,20,.55),inset 0 14px 28px rgba(244,239,226,.35);
+  animation:camiFlota 4.6s ease-in-out infinite;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.cami-orbe::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(227,201,143,.4);animation:camiAnillo 3.2s ease-out infinite}
+.cami-orbe:active{transform:scale(.92)}
+.cami-orbe.tocado{animation:camiSalto .65s cubic-bezier(.2,.9,.3,1.5)}
+.cami-orbe.pensando{animation:camiPulso .85s ease-in-out infinite}
+.cami-orbe.hablando{animation:camiHabla .5s ease-in-out 4}
+.cami-ojos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:34px;transform:translate(var(--mx),var(--my));transition:transform .25s ease-out}
+.cami-ojos i{width:15px;height:22px;border-radius:999px;background:#06231c;box-shadow:0 0 0 4px rgba(244,239,226,.22);animation:camiParpadeo 4.4s infinite}
+.cami-boca{position:absolute;left:50%;top:63%;width:34px;height:17px;transform:translateX(-50%);border-bottom:4px solid #06231c;border-radius:0 0 999px 999px;opacity:.85}
+.cami-orbe.chico{width:58px;height:58px;margin:0;flex:none}
+.cami-orbe.chico .cami-ojos{gap:14px}.cami-orbe.chico .cami-ojos i{width:6px;height:9px}
+.cami-orbe.chico .cami-boca{width:15px;height:8px;border-bottom-width:2.5px}
+@keyframes camiFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes camiAnillo{0%{transform:scale(.92);opacity:.75}100%{transform:scale(1.22);opacity:0}}
+@keyframes camiParpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes camiPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes camiHabla{0%,100%{transform:scale(1)}50%{transform:scale(1.05) translateY(-4px)}}
+@keyframes camiSalto{0%{transform:scale(.9)}45%{transform:scale(1.13) translateY(-16px)}100%{transform:scale(1)}}
+.cami-bienvenida h3{font-family:var(--serif);font-weight:400;font-size:2.1rem;margin-bottom:8px;position:relative}
+.cami-bienvenida h3 em{font-style:italic;color:var(--laton-claro)}
+.cami-bienvenida .sub{color:var(--marfil-70);line-height:1.65;max-width:46ch;margin:0 auto 24px;position:relative}
+.cami-cab{display:flex;align-items:center;gap:16px}
+.cami-cab .txt{flex:1;min-width:0}
+.cami-silencio{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(227,201,143,.45);background:rgba(198,161,91,.12);color:var(--laton-claro);display:grid;place-items:center}
+.cami-silencio svg{width:21px;height:21px}
+.cami-silencio[aria-pressed="true"]{opacity:.45}
+.cami-chatwrap{animation:entra .65s cubic-bezier(.2,.9,.25,1.1) both}
+.cami-mic{flex:none;width:52px;border-radius:999px;border:1px solid rgba(227,201,143,.45);background:rgba(198,161,91,.12);color:var(--laton-claro);display:grid;place-items:center}
+.cami-mic svg{width:21px;height:21px}
+.cami-mic.escuchando{background:linear-gradient(150deg,var(--laton-claro),var(--laton));color:#241a08;animation:camiPulso .8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cami-orbe,.cami-orbe::after,.cami-ojos i{animation:none}}
+
+.credencial-chofer{margin:15px 0;padding:18px;border-radius:24px;border:1px solid rgba(227,201,143,.45);background:linear-gradient(155deg,rgba(244,239,226,.15),rgba(244,239,226,.045) 52%,rgba(198,161,91,.13));backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:0 22px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.05);overflow:hidden}
+.credencial-cab{display:flex;gap:15px;align-items:center;min-width:0}
+.credencial-chofer .foto,.credencial-chofer .iniciales{width:66px;height:66px;flex:none;border-radius:50%;border:2px solid rgba(227,201,143,.85);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.credencial-chofer .foto{object-fit:cover;background:rgba(244,239,226,.1)}
+.credencial-chofer .iniciales{display:grid;place-items:center;font-family:var(--serif);font-size:1.45rem;color:var(--laton-claro);background:linear-gradient(155deg,rgba(198,161,91,.25),rgba(4,26,20,.55))}
+.credencial-chofer .datos{flex:1 1 auto;min-width:0}
+.credencial-chofer .etiqueta{font-size:.66rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--laton-claro);line-height:1.45}
+.credencial-chofer .nombre{font-family:var(--serif);font-size:clamp(1.18rem,5.4vw,1.45rem);line-height:1.2;margin:3px 0 2px;overflow-wrap:break-word}
+.credencial-chofer .folio-linea{color:var(--marfil-70);font-size:.9rem;line-height:1.45;overflow-wrap:break-word}
+.credencial-detalles{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid rgba(227,201,143,.25)}
+.credencial-detalles>div{flex:1 1 92px;min-width:0;border:1px solid rgba(244,239,226,.1);border-radius:15px;padding:9px 11px;background:linear-gradient(155deg,rgba(244,239,226,.09),rgba(244,239,226,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+.credencial-detalles dt{font-size:.64rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--laton-claro);margin-bottom:3px}
+.credencial-detalles dd{color:var(--marfil);font-size:.94rem;font-weight:600;line-height:1.4;overflow-wrap:break-word}
+.credencial-chofer .btn-ver-credencial{width:100%;margin-top:15px;min-height:50px}
+.credencial-chofer .btn-ver-credencial svg{width:20px;height:20px;flex:none}
+.credencial-grande{text-align:center;padding:24px 20px}
+.credencial-grande .credencial-cab{flex-direction:column;gap:12px}
+.credencial-grande .foto,.credencial-grande .iniciales{width:118px;height:118px;margin:2px auto 2px}
+.credencial-grande .iniciales{font-size:2.6rem}
+.credencial-grande .datos{width:100%}
+.credencial-grande .nombre{font-size:clamp(1.65rem,7vw,2.1rem)}
+.credencial-grande .credencial-detalles{text-align:left}
+@media (max-width:560px){.credencial-chofer{padding:16px 15px}.credencial-cab{gap:13px}.credencial-chofer:not(.credencial-grande) .foto,.credencial-chofer:not(.credencial-grande) .iniciales{width:58px;height:58px}.credencial-detalles{gap:8px}.ia-msg{max-width:94%}.ia-msg .credencial-chofer{margin:12px 0 2px;padding:14px 13px}}
+
+/* ---------- avisos de cercanía ---------- */
+.cercania{overflow:hidden}
+.cercania::after{content:"";position:absolute;inset:auto -90px -130px auto;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(35,181,122,.28),transparent 68%);pointer-events:none}
+.cercania-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.cercania-estado{flex:none;font-size:.74rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;
+  padding:8px 12px;border-radius:999px;border:1px solid rgba(244,239,226,.22);color:var(--marfil-70);
+  background:rgba(4,26,20,.42)}
+.cercania-estado.activo{color:#9fe8c6;border-color:rgba(29,158,108,.65);background:rgba(29,158,108,.16)}
+.cercania-rejilla{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:center;position:relative;z-index:1}
+.radar{position:relative;width:178px;height:178px;margin:4px auto;border-radius:50%;
+  background:radial-gradient(circle,rgba(35,181,122,.2) 0 12%,rgba(244,239,226,.045) 13% 34%,rgba(198,161,91,.08) 35% 58%,rgba(4,26,20,.34) 59% 100%);
+  border:1px solid rgba(227,201,143,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 20px 44px rgba(0,0,0,.34)}
+.radar::before,.radar::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(227,201,143,.28)}
+.radar::before{inset:29px}.radar::after{inset:58px}
+.radar .eje-x,.radar .eje-y{position:absolute;background:rgba(244,239,226,.13)}
+.radar .eje-x{left:12px;right:12px;top:50%;height:1px}.radar .eje-y{top:12px;bottom:12px;left:50%;width:1px}
+.radar .hotel-punto{position:absolute;left:50%;top:50%;width:17px;height:17px;border-radius:50%;transform:translate(-50%,-50%);
+  background:linear-gradient(150deg,var(--laton-claro),var(--laton));border:2px solid rgba(255,248,234,.9);
+  box-shadow:0 0 0 7px rgba(198,161,91,.18),0 8px 20px rgba(0,0,0,.4);z-index:2}
+.radar .cliente-punto{position:absolute;left:50%;top:12px;width:15px;height:15px;border-radius:50%;z-index:3;
+  background:#23b57a;border:2px solid #eafff4;box-shadow:0 0 0 7px rgba(35,181,122,.2),0 8px 20px rgba(0,0,0,.42);
+  transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.2,.8,.2,1),top .8s cubic-bezier(.2,.8,.2,1),opacity .35s;opacity:.35}
+.cercania.activa .radar .cliente-punto{opacity:1}
+.cercania.activa .radar::before{animation:radarPulso 2.4s ease-out infinite}
+@keyframes radarPulso{0%{box-shadow:0 0 0 0 rgba(35,181,122,.3)}100%{box-shadow:0 0 0 34px rgba(35,181,122,0)}}
+.radar .radar-etiqueta{position:absolute;left:50%;top:calc(50% + 17px);transform:translateX(-50%);z-index:2;
+  font-size:.64rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--laton-claro);white-space:nowrap}
+.cercania-distancia{font-family:var(--serif);font-size:clamp(2.35rem,7vw,3.5rem);line-height:1;color:var(--marfil)}
+.cercania-distancia small{display:block;font-family:var(--sans);font-size:.76rem;font-weight:750;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--laton-claro);margin-bottom:9px}
+.cercania-mensaje{color:var(--marfil-70);line-height:1.62;margin:13px 0 17px;max-width:58ch}
+.cercania-umbrales{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 19px}
+.cercania-umbrales span{border:1px solid rgba(244,239,226,.18);background:rgba(4,26,20,.38);color:var(--marfil-50);
+  border-radius:999px;padding:8px 13px;font-size:.84rem;font-weight:700;transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.cercania-umbrales span.alcanzado{color:#07251b;background:linear-gradient(150deg,#52d69d,#1d9e6c);
+  border-color:transparent;box-shadow:0 10px 24px rgba(29,158,108,.36);transform:translateY(-2px)}
+.cercania-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cercania-privacidad{font-size:.84rem;line-height:1.55;color:var(--marfil-50);margin-top:15px}
+.cercania-alerta{display:none;margin-top:19px;padding:16px 18px;border-radius:18px;position:relative;z-index:1;
+  background:linear-gradient(145deg,rgba(35,181,122,.3),rgba(198,161,91,.18));border:1px solid rgba(82,214,157,.62);
+  color:#eafff4;line-height:1.55;box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.cercania-alerta.visible{display:block;animation:entra .5s cubic-bezier(.2,.9,.25,1.15) both}
+.cercania-alerta strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-bottom:3px}
+@media (max-width:640px){
+  .cercania-rejilla{grid-template-columns:1fr;text-align:center}
+  .cercania-mensaje{margin-left:auto;margin-right:auto}
+  .cercania-umbrales,.cercania-acciones{justify-content:center}
+  .cercania-cab{align-items:center}
+}
+
+</style>
+</head>
+<body>
+<div class="orbes" aria-hidden="true"><div class="orbe a"></div><div class="orbe b"></div><div class="orbe c"></div></div>
+<svg class="arcos" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+  <g stroke="#c6a15b" stroke-width="1">
+    <path d="M40 400 V190 a60 60 0 0 1 120 0 V400"/><path d="M150 400 V140 a75 75 0 0 1 150 0 V400"/>
+    <path d="M265 400 V200 a55 55 0 0 1 110 0 V400"/><line x1="0" y1="400" x2="400" y2="400"/>
+  </g>
+</svg>
+<div class="grano" aria-hidden="true"></div>
+
+<div class="envoltura">
+  <header class="marca">
+    <div class="sello" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e3c98f" stroke-width="1.5" stroke-linecap="round">
+        <path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M8.5 21v-8a3.5 3.5 0 0 1 7 0v8"/><line x1="2" y1="21" x2="22" y2="21"/>
+      </svg>
+    </div>
+    <div>
+      <p>Clientes</p>
+      <h1>Camino Real Polanco</h1>
+    </div>
+  </header>
+
+  <!-- ============ ACCESO ============ -->
+  <main id="vista-acceso">
+    <section class="hero">
+      <div class="linea"></div>
+      <h2>Su traslado, <em>en un solo lugar.</em></h2>
+      <p>Reserve chofer desde el hotel con tarifa final clara, explore eventos de la ciudad y vuelva a reservar en un toque desde su historial.</p>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M3 16l1.6-5.2A2 2 0 0 1 6.5 9.4h11a2 2 0 0 1 1.9 1.4L21 16"/><path d="M3 16h18v3h-2.2"/><path d="M3 19h2.2"/><circle cx="7.2" cy="19" r="1.7"/><circle cx="16.8" cy="19" r="1.7"/></svg>
+          <span><strong>Chofer del rol del hotel.</strong> Destinos y tarifas reales, precio final antes de confirmar, sin cargos ocultos.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg>
+          <span><strong>Su pase de cliente.</strong> Guárdelo en Google Wallet y entre a este sitio en un toque, sin buscar el enlace.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+          <span><strong>Sin pagos en esta web.</strong> Usted paga según la forma que elija al reservar. Sin suscripción ni renovación automática.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="vidrio tarjeta-acceso" aria-label="Acceso de clientes">
+      <div class="pestanas" id="pestanas" role="tablist">
+        <div class="indicador" aria-hidden="true"></div>
+        <button type="button" role="tab" id="tab-login" class="activa" aria-selected="true">Iniciar sesión</button>
+        <button type="button" role="tab" id="tab-registro" aria-selected="false">Crear cuenta</button>
+      </div>
+
+      <form class="form-acceso activa" id="form-login" novalidate>
+        <h3>Bienvenido de vuelta</h3>
+        <p class="sub">Escriba su correo y su código de 6 dígitos. Al completar el código, entra solo.</p>
+        <div class="aviso-form" id="aviso-login" role="alert"></div>
+        <div class="campo">
+          <label for="login-correo">Correo</label>
+          <input class="entrada" id="login-correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com">
+        </div>
+        <div class="campo">
+          <label>Su código de 6 dígitos</label>
+          <div class="otp" id="otp-login" role="group" aria-label="Código de acceso de 6 dígitos"></div>
+        </div>
+        <button class="btn btn-oro btn-ancho" type="submit" id="btn-login">Entrar</button>
+        <p class="legal-pie">¿Primera vez aquí? Cree su cuenta en la pestaña de arriba; toma menos de un minuto.</p>
+      </form>
+
+      <form class="form-acceso" id="form-registro" novalidate>
+        <h3>Cree su cuenta</h3>
+        <p class="sub">Solo pedimos lo mínimo para reservar: su nombre, su correo y un código que usted elige.</p>
+        <div class="aviso-form" id="aviso-registro" role="alert"></div>
+        <div class="campo">
+          <label for="reg-nombre">Nombre completo</label>
+          <input class="entrada" id="reg-nombre" type="text" autocomplete="name" placeholder="Su nombre">
+        </div>
+        <div class="campo">
+          <label for="reg-correo">Correo</label>
+          <input class="entrada" id="reg-correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com">
+        </div>
+        <div class="campo">
+          <label>Elija su código de 6 dígitos</label>
+          <div class="otp" id="otp-registro" role="group" aria-label="Código nuevo de 6 dígitos"></div>
+          <p class="ayuda">Será su llave para entrar. Evite 123456, su fecha de nacimiento o dígitos repetidos como 111111.</p>
+        </div>
+        <label class="casilla">
+          <input type="checkbox" id="reg-terminos">
+          <span>Acepto el <a href="#" data-legal="privacidad">aviso de privacidad</a> y los <a href="#" data-legal="terminos">términos del servicio</a>.</span>
+        </label>
+        <label class="casilla">
+          <input type="checkbox" id="reg-marketing">
+          <span>Quiero recibir novedades y promociones por correo. Es opcional y puede apagarlo cuando quiera en Mi cuenta.</span>
+        </label>
+        <button class="btn btn-oro btn-ancho" type="submit" id="btn-registro">Crear mi cuenta</button>
+      </form>
+
+      <p class="legal-pie">
+        <button type="button" data-legal="privacidad">Aviso de privacidad</button> ·
+        <button type="button" data-legal="terminos">Términos del servicio</button>
+      </p>
+    </section>
+  </main>
+
+  <!-- ============ PANEL ============ -->
+  <main id="vista-panel">
+    <div class="saludo">
+      <div>
+        <h2 id="saludo-titulo">Hola</h2>
+        <p id="saludo-sub">¿A dónde lo llevamos hoy?</p>
+      </div>
+      <button class="btn btn-vidrio btn-chico" type="button" id="btn-salir-top">Cerrar sesión</button>
+    </div>
+
+    <nav class="nav-secciones" id="nav-secciones" aria-label="Secciones">
+      <span class="nav-indicador" id="nav-indicador" aria-hidden="true"></span>
+      <button type="button" data-seccion="chofer" class="activa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16l1.6-5.2A2 2 0 0 1 6.5 9.4h11a2 2 0 0 1 1.9 1.4L21 16"/><path d="M3 16h18v3h-2.2M3 19h2.2"/><circle cx="7.2" cy="19" r="1.7"/><circle cx="16.8" cy="19" r="1.7"/></svg>Chofer</button>
+      <button type="button" data-seccion="eventos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>Eventos</button>
+      <button type="button" data-seccion="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12l1.2-4.2"/><path d="M12 8v4.4l3 1.8"/></svg>Historial</button>
+      <button type="button" data-seccion="asistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Aura</button>
+      <button type="button" data-seccion="cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Cuenta</button>
+    </nav>
+
+    <!-- CHOFER -->
+    <section class="seccion activa" id="seccion-chofer">
+      <div class="rejilla">
+        <div class="vidrio panel-tarjeta">
+          <h3>Traslado con chofer</h3>
+          <p class="sub">Salida desde Camino Real Polanco. Elija destino, vehículo y forma de pago; el precio final aparece antes de confirmar.</p>
+          <div class="aviso-form" id="aviso-chofer" role="alert"></div>
+          <div class="campo buscador">
+            <label for="buscar-destino">Destino</label>
+            <div class="buscador-caja">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input class="entrada" id="buscar-destino" type="search" placeholder="Buscar destino…" autocomplete="off">
+            </div>
+          </div>
+          <div id="zona-destinos">
+            <div class="estado-vacio" id="destinos-cargando">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              Cargando destinos y tarifas reales…
+            </div>
+            <div class="lista-destinos" id="lista-destinos" hidden></div>
+            <div class="estado-vacio" id="destinos-error" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#e0655a" stroke-width="1.5" stroke-linecap="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="#e0655a"/><path d="M10.3 3.9L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <span id="destinos-error-texto">No pudimos cargar los destinos. Revise su conexión e inténtelo de nuevo.</span><br>
+              <button class="btn btn-vidrio btn-chico" type="button" id="btn-reintentar-catalogo">Reintentar</button>
+            </div>
+          </div>
+          <div class="campo" style="margin-top:22px">
+            <label>Vehículo</label>
+            <div class="pildoras" id="pildoras-vehiculo">
+              <button type="button" data-vehiculo="Sedán" class="elegida">Sedán<span class="precio-mini" data-precio-vehiculo="Sedán"></span></button>
+              <button type="button" data-vehiculo="SUV">SUV<span class="precio-mini" data-precio-vehiculo="SUV"></span></button>
+            </div>
+          </div>
+          <div class="dos-col">
+            <div class="campo campo-fecha">
+              <label>Fecha y hora</label>
+              <button class="selector-fh" type="button" id="chofer-fecha-btn" aria-expanded="false">
+                <small>Toque para cambiar fecha y hora</small>
+                <span id="chofer-fecha-texto">Ahora</span>
+              </button>
+              <div class="panel-fh" id="panel-fh" hidden>
+                <div class="cal-cab">
+                  <h4 id="fh-titulo">Calendario</h4>
+                  <div class="cal-nav">
+                    <button type="button" id="fh-anterior" aria-label="Mes anterior">‹</button>
+                    <button type="button" id="fh-siguiente" aria-label="Mes siguiente">›</button>
+                  </div>
+                </div>
+                <div class="cal-semana" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+                <div class="cal-dias" id="fh-dias"></div>
+                <div class="rueda-hora" aria-label="Selector de hora">
+                  <div class="rueda"><button type="button" id="fh-hora-mas" aria-label="Una hora más">+</button><output id="fh-hora">--</output><button type="button" id="fh-hora-menos" aria-label="Una hora menos">−</button><small>Hora</small></div>
+                  <span class="dos-puntos">:</span>
+                  <div class="rueda"><button type="button" id="fh-min-mas" aria-label="Cinco minutos más">+</button><output id="fh-min">--</output><button type="button" id="fh-min-menos" aria-label="Cinco minutos menos">−</button><small>Minutos</small></div>
+                </div>
+                <p class="ayuda" style="text-align:center">Hora actual de México, editable con los botones.</p>
+              </div>
+              <div class="chips-rapidos" id="chips-cuando">
+                <button type="button" data-cuando="ahora">Lo antes posible</button>
+                <button type="button" data-cuando="hora">En 1 hora</button>
+                <button type="button" data-cuando="manana">Mañana 9:00</button>
+              </div>
+              <p class="ayuda">Viene puesta la hora actual; cámbiela o pida lo antes posible.</p>
+            </div>
+          </div>
+          <div class="campo">
+            <label>Forma de pago</label>
+            <div class="pildoras" id="pildoras-pago">
+              <button type="button" data-pago="Tarjeta" class="elegida">Tarjeta</button>
+              <button type="button" data-pago="Efectivo">Efectivo</button>
+              <button type="button" data-pago="Transferencia">Transferencia</button>
+            </div>
+            <p class="ayuda" style="font-size:.85rem;color:var(--marfil-50);margin-top:9px;line-height:1.5">En esta web no se cobra nada: usted paga según la forma elegida.</p>
+          </div>
+        </div>
+
+        <aside class="vidrio panel-tarjeta resumen" aria-label="Resumen del traslado">
+          <h3>Resumen</h3>
+          <div class="fila"><span>Origen</span><b>Camino Real Polanco</b></div>
+          <div class="fila"><span>Destino</span><b id="res-destino">Elija un destino</b></div>
+          <div class="fila"><span>Vehículo</span><b id="res-vehiculo">Sedán</b></div>
+          <div class="fila"><span>Cuándo</span><b id="res-cuando">Lo antes posible</b></div>
+          <div class="fila"><span>Pago</span><b id="res-pago">Tarjeta</b></div>
+          <div class="precio-final">
+            <small>Precio final</small>
+            <div class="monto" id="res-precio">—</div>
+            <p class="nota">Tarifa final del traslado, sin cargos ocultos. Sujeto a disponibilidad del rol de choferes.</p>
+          </div>
+          <button class="btn btn-oro btn-ancho" type="button" id="btn-confirmar-chofer" disabled>Confirmar traslado</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="seccion" id="seccion-eventos">
+      <div class="vidrio eventos-cab">
+        <h3>Eventos en la <em>Ciudad de México</em></h3>
+        <p class="sub">Conciertos y espectáculos próximos. Elija uno y le preparamos el traslado desde Camino Real Polanco con la tarifa final antes de confirmar.</p>
+        <div class="aviso-form" id="aviso-eventos" role="alert"></div>
+        <div class="eventos-filtros">
+          <div class="campo buscador">
+            <label for="buscar-evento">Buscar evento o lugar</label>
+            <input class="entrada" id="buscar-evento" type="search" placeholder="Buscar evento…" autocomplete="off">
+          </div>
+          <div class="pildoras" id="chips-eventos" role="group" aria-label="Cuándo">
+            <button type="button" data-cuando-evento="hoy">Hoy</button>
+            <button type="button" data-cuando-evento="manana">Mañana</button>
+            <button type="button" data-cuando-evento="todos" class="elegida">Todos</button>
+          </div>
+        </div>
+      </div>
+      <div id="eventos-contenido">
+        <div class="estado-vacio vidrio" style="border-radius:26px">Cargando eventos…</div>
+      </div>
+      <div class="eventos-mas"><button class="btn btn-vidrio" type="button" id="btn-mas-eventos" hidden>Ver más eventos</button></div>
+      <p class="eventos-cuenta" id="eventos-cuenta"></p>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="seccion" id="seccion-historial">
+      <div class="aviso-form" id="aviso-historial" role="alert"></div>
+      <div id="historial-contenido">
+        <div class="estado-vacio vidrio" style="border-radius:26px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          Cargando su historial…
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ASISTENTE IA -->
+    <section class="seccion" id="seccion-asistente">
+      <div class="vidrio cami-bienvenida" id="cami-bienvenida">
+        <button type="button" class="cami-orbe" data-cami-orbe aria-label="Aura, toque para saludar"><span class="cami-ojos" aria-hidden="true"><i></i><i></i></span><span class="cami-boca" aria-hidden="true"></span></button>
+        <h3>Hola, soy <em>Aura</em></h3>
+        <p class="sub">Su asistente del Camino Real Polanco. Le digo quién es su chofer, reviso sus servicios pendientes, le cuento la historia del hotel y le ayudo si algo salió mal.</p>
+        <button class="btn btn-oro" type="button" id="cami-empezar">Empezar</button>
+      </div>
+      <div class="cami-chatwrap" id="cami-chatwrap" hidden>
+      <div class="vidrio ia-cab cami-cab">
+        <button type="button" class="cami-orbe chico" data-cami-orbe aria-label="Aura, toque para saludar"><span class="cami-ojos" aria-hidden="true"><i></i><i></i></span><span class="cami-boca" aria-hidden="true"></span></button>
+        <div class="txt">
+          <h3>Aura · <em>Camino Real</em></h3>
+          <p class="sub">Pregúnteme por su chofer, sus pendientes, la historia del hotel o un problema con su traslado.</p>
+        </div>
+        <button type="button" class="cami-silencio" id="cami-silencio" aria-pressed="false" aria-label="Silenciar sonidos de Aura" title="Sonidos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        </button>
+      </div>
+      <div class="vidrio ia-chat" id="ia-chat" aria-live="polite"></div>
+      <div class="ia-chips" id="ia-chips">
+        <button type="button" data-ia="¿Quién es mi chofer asignado?">¿Quién es mi chofer?</button>
+        <button type="button" data-ia="¿Tengo algún servicio pendiente?">Mis pendientes</button>
+        <button type="button" data-ia="Cuéntame la historia del Camino Real">Historia del hotel</button>
+        <button type="button" data-ia="Mi chofer no llegó, necesito ayuda">Tengo un problema</button>
+      </div>
+      <form class="ia-enviar" id="ia-form">
+        <input class="entrada" id="ia-entrada" type="text" placeholder="Pregúntele a Aura…" autocomplete="off" maxlength="300" aria-label="Pregunta para Aura">
+        <button type="button" class="cami-mic" id="cami-mic" aria-label="Hablar con Aura" title="Hablar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        </button>
+        <button class="btn btn-oro" type="submit">Enviar</button>
+      </form>
+      </div>
+    </section>
+
+    <!-- CUENTA -->
+    <section class="seccion" id="seccion-cuenta">
+      <div class="aviso-form" id="aviso-cuenta" role="alert"></div>
+      <div class="vidrio bloque-cuenta">
+        <h4>Sus datos</h4>
+        <p class="sub">Esto es todo lo que guardamos de usted. Puede verlo, corregirlo o borrar su cuenta cuando quiera.</p>
+        <div class="dato-fila"><span>Nombre</span><b id="cuenta-nombre-actual">—</b></div>
+        <div class="dato-fila"><span>Correo</span><b id="cuenta-correo-actual">—</b></div>
+        <div class="dato-fila"><span>Correo verificado</span><b id="cuenta-verificado">—</b></div>
+        <div class="dato-fila" id="fila-reenviar" hidden>
+          <span>¿No le llegó la verificación?</span>
+          <button class="btn btn-vidrio btn-chico" type="button" id="btn-reenviar">Reenviar verificación</button>
+        </div>
+        <p class="ayuda" id="reenviar-estado" style="font-size:.88rem;color:var(--marfil-50);margin-top:10px;line-height:1.55"></p>
+      </div>
+
+      <div class="vidrio bloque-cuenta">
+        <h4>Su credencial en billetera</h4>
+        <p class="sub" id="wallet-estado">Guarde su pase de cliente en Google Wallet: desde ahí entra a este sitio en un toque para reservar su traslado.</p>
+        <button class="btn btn-oro btn-chico" type="button" id="btn-wallet">Agregar a Google Wallet</button>
+      </div>
+
+
+      <div class="vidrio bloque-cuenta cercania" id="bloque-cercania">
+        <div class="cercania-cab">
+          <div>
+            <h4>Avisos de cercanía</h4>
+            <p class="sub" style="margin-bottom:0">Le avisamos cuando se acerque a Camino Real Polanco: a 15 km, a 5 km y a 1 km. Ideal para preparar su llegada o pedir su traslado a tiempo.</p>
+          </div>
+          <span class="cercania-estado" id="cercania-estado">Desactivado</span>
+        </div>
+        <div class="cercania-rejilla" style="margin-top:22px">
+          <div class="radar" aria-hidden="true">
+            <span class="eje-x"></span><span class="eje-y"></span>
+            <span class="hotel-punto"></span><span class="radar-etiqueta">Camino Real</span>
+            <span class="cliente-punto" id="cercania-punto"></span>
+          </div>
+          <div>
+            <div class="cercania-distancia"><small>Distancia al hotel</small><span id="cercania-distancia">—</span></div>
+            <p class="cercania-mensaje" id="cercania-mensaje">Active los avisos y esta tarjeta mostrará su distancia en vivo. Solo pediremos su ubicación cuando toque el botón.</p>
+            <div class="cercania-umbrales" aria-label="Avisos por distancia">
+              <span data-umbral="15">15 km</span><span data-umbral="5">5 km</span><span data-umbral="1">1 km</span>
+            </div>
+            <div class="cercania-acciones">
+              <button class="btn btn-oro btn-chico" type="button" id="btn-cercania-activar">Activar avisos de cercanía</button>
+              <button class="btn btn-vidrio btn-chico" type="button" id="btn-cercania-desactivar" hidden>Desactivar</button>
+            </div>
+            <p class="cercania-privacidad">Su ubicación se usa solo en este dispositivo para calcular la distancia. No se guarda, no se envía al hotel y puede desactivarla cuando quiera.</p>
+          </div>
+        </div>
+        <div class="cercania-alerta" id="cercania-alerta" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="vidrio bloque-cuenta">
+        <h4>Cambiar nombre</h4>
+        <p class="sub">El nombre que verá el personal del rol y del hotel en sus reservas.</p>
+        <div class="campo">
+          <label for="cuenta-nombre">Nombre completo</label>
+          <input class="entrada" id="cuenta-nombre" type="text" autocomplete="name">
+        </div>
+        <button class="btn btn-oro btn-chico" type="button" id="btn-guardar-nombre">Guardar nombre</button>
+      </div>
+
+      <div class="vidrio bloque-cuenta">
+        <h4>Cambiar correo</h4>
+        <p class="sub">Por seguridad, confirme con su código actual. El correo nuevo quedará pendiente de verificación.</p>
+        <div class="dos-col">
+          <div class="campo">
+            <label for="cuenta-correo-nuevo">Correo nuevo</label>
+            <input class="entrada" id="cuenta-correo-nuevo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@correo.com">
+          </div>
+          <div class="campo">
+            <label for="cuenta-codigo-correo">Su código actual</label>
+            <input class="entrada" id="cuenta-codigo-correo" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="6 dígitos">
+          </div>
+        </div>
+        <button class="btn btn-oro btn-chico" type="button" id="btn-guardar-correo">Cambiar correo</button>
+      </div>
+
+      <div class="vidrio bloque-cuenta">
+        <h4>Cambiar código de acceso</h4>
+        <p class="sub">Escriba su código actual y elija uno nuevo de 6 dígitos. Evite 123456 o dígitos repetidos.</p>
+        <div class="dos-col">
+          <div class="campo">
+            <label for="cuenta-codigo-actual">Código actual</label>
+            <input class="entrada" id="cuenta-codigo-actual" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="6 dígitos">
+          </div>
+          <div class="campo">
+            <label for="cuenta-codigo-nuevo">Código nuevo</label>
+            <input class="entrada" id="cuenta-codigo-nuevo" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="6 dígitos">
+          </div>
+        </div>
+        <button class="btn btn-oro btn-chico" type="button" id="btn-guardar-codigo">Cambiar código</button>
+      </div>
+
+      <div class="vidrio bloque-cuenta">
+        <div class="interruptor-fila">
+          <div>
+            <h4>Novedades y promociones</h4>
+            <p class="sub" style="margin-bottom:0">Correos ocasionales con novedades del servicio. Apáguelo y dejamos de enviarle.</p>
+          </div>
+          <button class="interruptor" type="button" id="interruptor-marketing" role="switch" aria-checked="false" aria-label="Recibir novedades y promociones"></button>
+        </div>
+      </div>
+
+      <div class="vidrio bloque-cuenta">
+        <h4>Sesión y cuenta</h4>
+        <p class="sub">Cerrar sesión en este dispositivo, o eliminar su cuenta y sus datos de forma definitiva.</p>
+        <div style="display:flex;gap:11px;flex-wrap:wrap">
+          <button class="btn btn-vidrio" type="button" id="btn-salir">Cerrar sesión</button>
+          <button class="btn btn-peligro" type="button" id="btn-eliminar">Eliminar mi cuenta</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Clientes · Camino Real Polanco<br>
+    <button type="button" data-legal="privacidad">Aviso de privacidad</button> ·
+    <button type="button" data-legal="terminos">Términos del servicio</button>
+  </footer>
+</div>
+
+<!-- cookies -->
+<div id="cookies" class="vidrio" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos una sola cookie esencial para mantener su sesión iniciada. Sin rastreo, sin publicidad y sin vender sus datos. <button type="button" data-legal="privacidad">Leer el aviso de privacidad</button></p>
+  <button class="btn btn-oro btn-chico" type="button" id="btn-cookies" style="flex:none">Entendido</button>
+</div>
+
+<!-- modal genérico -->
+<div class="fondo-modal" id="fondo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="vidrio modal">
+    <div class="cab-modal">
+      <h3 id="modal-titulo"></h3>
+      <button class="cerrar-modal" type="button" id="modal-cerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="cuerpo-modal" id="modal-cuerpo"></div>
+    <div class="pie-modal" id="modal-pie"></div>
+  </div>
+</div>
+
+<div id="cargando"><div class="caja"><div class="anillo"></div>Un momento…</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var API = "https://rol-choferes.vercel.app/api/";
+var $ = function(id){ return document.getElementById(id); };
+
+var estado = {
+  cliente: null,
+  catalogo: null,          // {hoteles, tarifas}
+  destino: null,           // fila de tarifa elegida
+  vehiculo: "Sedán",
+  pago: "Tarjeta",
+  historial: null,
+  eventos: null, eventosCuando: "todos", eventosVisibles: 12,
+  choferFH: null, fhDesplazamiento: 0
+};
+
+/* ---------- utilidades ---------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function dinero(n){
+  if (n == null || n === "" || isNaN(Number(n))) return "—";
+  return "$" + Number(n).toLocaleString("es-MX",{minimumFractionDigits:0,maximumFractionDigits:2}) + " MXN";
+}
+function fechaBonita(iso, conHora){
+  if (!iso) return "—";
+  var d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  var op = {day:"numeric",month:"long",year:"numeric"};
+  if (conHora) { op.hour = "numeric"; op.minute = "2-digit"; }
+  return d.toLocaleDateString("es-MX", op);
+}
+function fechaCorta(yyyyMmDd){
+  if (!yyyyMmDd) return "—";
+  var p = String(yyyyMmDd).slice(0,10).split("-");
+  if (p.length !== 3) return fechaBonita(yyyyMmDd,false);
+  return fechaBonita(new Date(+p[0], +p[1]-1, +p[2]).toISOString(), false);
+}
+function aISOFecha(d){
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function hoyISO(){ return aISOFecha(new Date()); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("visible"); }, 4200);
+}
+function aviso(id, msg, bueno){
+  var el = $(id);
+  if (!msg) { el.className = "aviso-form"; el.textContent = ""; return; }
+  el.className = "aviso-form " + (bueno ? "bueno" : "malo");
+  el.textContent = msg;
+}
+function cargando(btn, si, texto){
+  if (!btn) return;
+  if (si) {
+    btn.dataset.texto = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="girando"></span>' + esc(texto || "Un momento…");
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.texto) btn.innerHTML = btn.dataset.texto;
+  }
+}
+function correoValido(c){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(c||"").trim()); }
+function codigoDebil(c){
+  if (!/^\d{6}$/.test(c)) return "El código debe tener exactamente 6 dígitos.";
+  if (/^(\d)\1{5}$/.test(c)) return "Ese código es demasiado fácil: no repita el mismo dígito.";
+  if ("0123456789".indexOf(c) >= 0 || "9876543210".indexOf(c) >= 0)
+    return "Ese código es demasiado fácil: evite secuencias como 123456.";
+  if (/^(\d{2})\1\1$/.test(c) || /^(\d{3})\1$/.test(c))
+    return "Ese código es demasiado fácil: evite patrones repetidos.";
+  return null;
+}
+
+/* ---------- API ---------- */
+function api(accion, datos){
+  return fetch(API + accion, {
+    method: "POST",
+    credentials: "include",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(datos || {})
+  }).then(function(r){
+    return r.json().catch(function(){ return {ok:false, estado:"Respuesta inesperada del servidor."}; });
+  }).catch(function(){
+    throw new Error("Sin conexión con el servidor. Revise su internet e inténtelo de nuevo.");
+  });
+}
+function exigirOk(res, mensajeDefecto){
+  if (res && res.ok) return res;
+  throw new Error((res && res.estado) || mensajeDefecto || "Algo salió mal. Inténtelo de nuevo.");
+}
+
+/* ---------- cajitas OTP ---------- */
+function crearOTP(contenedor, alCompletar){
+  var cajas = [];
+  for (var i = 0; i < 6; i++) {
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 1;
+    inp.autocomplete = i === 0 ? "one-time-code" : "off";
+    inp.setAttribute("aria-label", "Dígito " + (i+1) + " de 6");
+    contenedor.appendChild(inp); cajas.push(inp);
+  }
+  function valor(){ return cajas.map(function(c){ return c.value; }).join(""); }
+  function refrescar(){
+    cajas.forEach(function(c){ c.classList.toggle("llena", !!c.value); });
+  }
+  cajas.forEach(function(caja, idx){
+    caja.addEventListener("input", function(){
+      caja.value = caja.value.replace(/\D/g,"").slice(-1);
+      refrescar();
+      if (caja.value && idx < 5) cajas[idx+1].focus();
+      if (valor().length === 6 && alCompletar) alCompletar(valor());
+    });
+    caja.addEventListener("keydown", function(e){
+      if (e.key === "Backspace" && !caja.value && idx > 0) { cajas[idx-1].focus(); cajas[idx-1].select(); }
+      if (e.key === "ArrowLeft" && idx > 0) cajas[idx-1].focus();
+      if (e.key === "ArrowRight" && idx < 5) cajas[idx+1].focus();
+    });
+    caja.addEventListener("paste", function(e){
+      e.preventDefault();
+      var texto = ((e.clipboardData || window.clipboardData).getData("text") || "").replace(/\D/g,"").slice(0,6);
+      if (!texto) return;
+      texto.split("").forEach(function(d, j){ if (cajas[j]) cajas[j].value = d; });
+      refrescar();
+      var sig = Math.min(texto.length, 5); cajas[sig].focus();
+      if (valor().length === 6 && alCompletar) alCompletar(valor());
+    });
+    caja.addEventListener("focus", function(){ caja.select(); });
+  });
+  return {
+    valor: valor,
+    limpiar: function(){ cajas.forEach(function(c){ c.value = ""; }); refrescar(); },
+    enfocar: function(){ cajas[0].focus(); },
+    unirEnVerde: function(){
+      contenedor.classList.remove("error");
+      contenedor.classList.add("pulso");
+      setTimeout(function(){ contenedor.classList.add("unido"); }, 180);
+    },
+    fallar: function(){
+      contenedor.classList.add("error","sacudir");
+      setTimeout(function(){
+        contenedor.classList.remove("sacudir");
+        cajas.forEach(function(c){ c.value = ""; }); refrescar();
+        setTimeout(function(){ contenedor.classList.remove("error"); cajas[0].focus(); }, 350);
+      }, 550);
+    },
+    reiniciar: function(){
+      contenedor.classList.remove("unido","error","pulso","sacudir");
+      cajas.forEach(function(c){ c.value = ""; }); refrescar();
+    }
+  };
+}
+
+/* ---------- pestañas de acceso ---------- */
+var otpLogin, otpRegistro, entrando = false;
+function mostrarPestana(cual){
+  var esRegistro = cual === "registro";
+  $("pestanas").classList.toggle("registro", esRegistro);
+  $("tab-login").classList.toggle("activa", !esRegistro);
+  $("tab-registro").classList.toggle("activa", esRegistro);
+  $("tab-login").setAttribute("aria-selected", String(!esRegistro));
+  $("tab-registro").setAttribute("aria-selected", String(esRegistro));
+  $("form-login").classList.toggle("activa", !esRegistro);
+  $("form-registro").classList.toggle("activa", esRegistro);
+}
+$("tab-login").addEventListener("click", function(){ mostrarPestana("login"); });
+$("tab-registro").addEventListener("click", function(){ mostrarPestana("registro"); });
+
+/* ---------- entrar / salir del panel ---------- */
+function entrarAlPanel(cliente){
+  estado.cliente = cliente;
+  var primerNombre = String(cliente.nombre || "").trim().split(/\s+/)[0] || "";
+  $("saludo-titulo").innerHTML = "Hola, <em>" + esc(primerNombre) + "</em>";
+  $("vista-acceso").style.display = "none";
+  $("vista-panel").classList.add("visible");
+  pintarCuenta();
+  prepararCercania();
+  requestAnimationFrame(moverIndicadorNav);
+  setTimeout(moverIndicadorNav, 700);
+  if (!estado.catalogo) cargarCatalogo();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function salirAlAcceso(){
+  detenerCercania(false);
+  estado.cliente = null; estado.historial = null;
+  $("vista-panel").classList.remove("visible");
+  $("vista-acceso").style.display = "";
+  otpLogin.reiniciar(); otpRegistro.reiniciar();
+  mostrarPestana("login");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- login ---------- */
+function intentarLogin(){
+  if (entrando) return;
+  var correo = $("login-correo").value.trim();
+  var codigo = otpLogin.valor();
+  aviso("aviso-login", null);
+  if (!correoValido(correo)) {
+    aviso("aviso-login", "Escriba un correo válido para entrar.");
+    $("login-correo").focus(); return;
+  }
+  if (codigo.length !== 6) { aviso("aviso-login", "Complete su código de 6 dígitos."); otpLogin.enfocar(); return; }
+  entrando = true;
+  cargando($("btn-login"), true, "Entrando…");
+  api("cliente_login", {correo: correo, codigo: codigo}).then(function(res){
+    if (res && res.ok && res.cliente) {
+      otpLogin.unirEnVerde();
+      setTimeout(function(){
+        cargando($("btn-login"), false); entrando = false;
+        entrarAlPanel(res.cliente);
+        toast("Sesión iniciada. Bienvenido.");
+      }, 1150);
+    } else {
+      cargando($("btn-login"), false); entrando = false;
+      otpLogin.fallar();
+      aviso("aviso-login", (res && res.estado) || "Correo o código incorrectos. Revíselos e inténtelo de nuevo.");
+    }
+  }).catch(function(err){
+    cargando($("btn-login"), false); entrando = false;
+    otpLogin.fallar();
+    aviso("aviso-login", err.message);
+  });
+}
+$("form-login").addEventListener("submit", function(e){ e.preventDefault(); intentarLogin(); });
+
+/* ---------- registro ---------- */
+$("form-registro").addEventListener("submit", function(e){
+  e.preventDefault();
+  var nombre = $("reg-nombre").value.trim();
+  var correo = $("reg-correo").value.trim();
+  var codigo = otpRegistro.valor();
+  aviso("aviso-registro", null);
+  if (nombre.length < 3) { aviso("aviso-registro", "Escriba su nombre completo."); $("reg-nombre").focus(); return; }
+  if (!correoValido(correo)) { aviso("aviso-registro", "Escriba un correo válido."); $("reg-correo").focus(); return; }
+  var debil = codigoDebil(codigo);
+  if (debil) { aviso("aviso-registro", debil); otpRegistro.fallar(); return; }
+  if (!$("reg-terminos").checked) {
+    aviso("aviso-registro", "Para crear su cuenta necesita aceptar el aviso de privacidad y los términos.");
+    $("reg-terminos").focus(); return;
+  }
+  var btn = $("btn-registro");
+  cargando(btn, true, "Creando su cuenta…");
+  api("cliente_registro", {
+    nombre: nombre, correo: correo, codigo: codigo,
+    acepta_terminos: true, acepta_marketing: $("reg-marketing").checked
+  }).then(function(res){
+    if (res && res.ok && res.cliente) {
+      otpRegistro.unirEnVerde();
+      setTimeout(function(){
+        cargando(btn, false);
+        entrarAlPanel(res.cliente);
+        toast("Cuenta creada. Bienvenido, " + String(res.cliente.nombre||"").split(/\s+/)[0] + ".");
+        if (res.verificacion) setTimeout(function(){ toast(String(res.verificacion)); }, 900);
+      }, 1150);
+    } else {
+      cargando(btn, false);
+      aviso("aviso-registro", (res && res.estado) || "No pudimos crear su cuenta. Inténtelo de nuevo.");
+    }
+  }).catch(function(err){
+    cargando(btn, false);
+    aviso("aviso-registro", err.message);
+  });
+});
+
+/* ---------- navegación del panel ---------- */
+function moverIndicadorNav(){
+  var activa = document.querySelector("#nav-secciones button.activa");
+  var ind = $("nav-indicador");
+  if (!activa || !ind || !$("vista-panel").classList.contains("visible")) return;
+  var navRect = $("nav-secciones").getBoundingClientRect();
+  var btnRect = activa.getBoundingClientRect();
+  ind.style.width = btnRect.width + "px";
+  ind.style.transform = "translateX(" + (btnRect.left - navRect.left) + "px)";
+  ind.style.opacity = "1";
+}
+window.addEventListener("resize", moverIndicadorNav);
+function irASeccion(nombre){
+  document.querySelectorAll("#nav-secciones button").forEach(function(b){
+    b.classList.toggle("activa", b.dataset.seccion === nombre);
+  });
+  document.querySelectorAll(".seccion").forEach(function(s){
+    s.classList.toggle("activa", s.id === "seccion-" + nombre);
+  });
+  moverIndicadorNav();
+  if (nombre === "historial") cargarHistorial();
+  if (nombre === "eventos") cargarEventos();
+  if (nombre === "asistente") prepararAsistente();
+}
+$("nav-secciones").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-seccion]");
+  if (b) irASeccion(b.dataset.seccion);
+});
+
+/* ---------- catálogo y destinos ---------- */
+function tarifasHotel(){
+  if (!estado.catalogo || !Array.isArray(estado.catalogo.tarifas)) return [];
+  var delHotel = estado.catalogo.tarifas.filter(function(t){
+    return !t.hotel_id || t.hotel_id === "camino-real-polanco";
+  });
+  return delHotel.length ? delHotel : estado.catalogo.tarifas;
+}
+function precioDe(tarifa, vehiculo){
+  if (!tarifa) return null;
+  var v = vehiculo === "SUV" ? tarifa.suv : tarifa.sedan;
+  return (v == null || v === "" || isNaN(Number(v))) ? null : Number(v);
+}
+function cargarCatalogo(){
+  $("destinos-cargando").hidden = false;
+  $("lista-destinos").hidden = true;
+  $("destinos-error").hidden = true;
+  return api("cliente_catalogo", {}).then(function(res){
+    exigirOk(res, "No pudimos cargar los destinos.");
+    estado.catalogo = res;
+    pintarDestinos();
+  }).catch(function(err){
+    $("destinos-cargando").hidden = true;
+    $("lista-destinos").hidden = true;
+    $("destinos-error").hidden = false;
+    $("destinos-error-texto").textContent =
+      "No pudimos cargar los destinos y tarifas reales. " + err.message;
+  });
+}
+$("btn-reintentar-catalogo").addEventListener("click", cargarCatalogo);
+
+function pintarDestinos(){
+  var filtro = $("buscar-destino").value.trim().toLowerCase();
+  var lista = tarifasHotel().filter(function(t){
+    return !filtro || String(t.destino || "").toLowerCase().indexOf(filtro) >= 0;
+  });
+  $("destinos-cargando").hidden = true;
+  $("destinos-error").hidden = true;
+  var cont = $("lista-destinos");
+  cont.hidden = false;
+  if (!lista.length) {
+    cont.innerHTML = '<div class="estado-vacio">' +
+      (filtro ? "Ningún destino coincide con su búsqueda." :
+                "Por ahora no hay destinos publicados. Inténtelo más tarde.") + "</div>";
+    return;
+  }
+  cont.innerHTML = lista.map(function(t){
+    var sedan = precioDe(t, "Sedán"), suv = precioDe(t, "SUV");
+    var desde = Math.min.apply(null, [sedan, suv].filter(function(v){ return v != null; }));
+    var elegido = estado.destino && estado.destino.destino === t.destino;
+    return '<button type="button" class="destino' + (elegido ? " elegido" : "") +
+      '" data-destino="' + esc(t.destino) + '" aria-pressed="' + elegido + '">' +
+      '<span class="nombre">' + esc(t.destino) + "</span>" +
+      '<span class="desde"><small>Desde</small><b>' + (isFinite(desde) ? dinero(desde) : "—") + "</b></span></button>";
+  }).join("");
+}
+$("buscar-destino").addEventListener("input", pintarDestinos);
+$("lista-destinos").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-destino]");
+  if (!b) return;
+  estado.destino = tarifasHotel().filter(function(t){ return t.destino === b.dataset.destino; })[0] || null;
+  pintarDestinos();
+  pintarResumenChofer();
+});
+
+function pintarResumenChofer(){
+  $("res-destino").textContent = estado.destino ? estado.destino.destino : "Elija un destino";
+  $("res-vehiculo").textContent = estado.vehiculo;
+  $("res-pago").textContent = estado.pago;
+  var fh = estado.choferFH;
+  $("res-cuando").textContent = fh ? fechaBonita(new Date(fh).toISOString(), true) : "Lo antes posible";
+  document.querySelectorAll("[data-precio-vehiculo]").forEach(function(el){
+    var p = precioDe(estado.destino, el.dataset.precioVehiculo);
+    el.textContent = p != null ? dinero(p) : "";
+  });
+  var precio = precioDe(estado.destino, estado.vehiculo);
+  $("res-precio").textContent = precio != null ? dinero(precio) : "—";
+  $("btn-confirmar-chofer").disabled = !estado.destino || precio == null;
+}
+$("pildoras-vehiculo").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-vehiculo]"); if (!b) return;
+  estado.vehiculo = b.dataset.vehiculo;
+  document.querySelectorAll("#pildoras-vehiculo button").forEach(function(x){
+    x.classList.toggle("elegida", x === b);
+  });
+  pintarResumenChofer();
+});
+$("pildoras-pago").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-pago]"); if (!b) return;
+  estado.pago = b.dataset.pago;
+  document.querySelectorAll("#pildoras-pago button").forEach(function(x){
+    x.classList.toggle("elegida", x === b);
+  });
+  pintarResumenChofer();
+});
+/* Selector glass propio de fecha y hora: nada nativo de Android.
+   Precargado con la hora real actual de Mexico, editable. */
+function ahoraMexico(){
+  return new Date(new Date().toLocaleString("en-US", {timeZone: "America/Mexico_City"}));
+}
+function aDatetimeLocal(d){
+  var p = function(n){ return String(n).padStart(2,"0"); };
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function ponerChoferFH(d){
+  estado.choferFH = d ? aDatetimeLocal(d) : null;
+  pintarSelectorFH();
+  pintarResumenChofer();
+}
+function pintarSelectorFH(){
+  var fh = estado.choferFH;
+  $("chofer-fecha-texto").textContent = fh
+    ? fechaBonita(new Date(fh).toISOString(), true) : "Lo antes posible";
+  var base = fh ? new Date(fh) : ahoraMexico();
+  $("fh-hora").textContent = String(base.getHours()).padStart(2,"0");
+  $("fh-min").textContent = String(base.getMinutes()).padStart(2,"0");
+  pintarCalendarioFH();
+}
+function pintarCalendarioFH(){
+  var base = new Date(); base.setDate(1);
+  base.setMonth(base.getMonth() + estado.fhDesplazamiento);
+  var anio = base.getFullYear(), mes = base.getMonth();
+  $("fh-titulo").innerHTML = esc(base.toLocaleDateString("es-MX",{month:"long"})) + " <em>" + anio + "</em>";
+  $("fh-anterior").disabled = estado.fhDesplazamiento <= 0;
+  var hueco = (new Date(anio, mes, 1).getDay() + 6) % 7;
+  var diasMes = new Date(anio, mes + 1, 0).getDate();
+  var hoy = aISOFecha(ahoraMexico());
+  var elegido = estado.choferFH ? estado.choferFH.slice(0,10) : hoy;
+  var html = "";
+  for (var h = 0; h < hueco; h++) html += '<span aria-hidden="true"></span>';
+  for (var d = 1; d <= diasMes; d++) {
+    var iso = aISOFecha(new Date(anio, mes, d));
+    var clases = "cal-dia" + (iso === hoy ? " hoy" : "") + (iso === elegido ? " elegido" : "");
+    html += '<button type="button" class="' + clases + '" data-fh-dia="' + iso + '"' +
+      (iso < hoy ? " disabled" : "") + ' aria-pressed="' + (iso === elegido) + '">' +
+      '<span class="num">' + d + "</span></button>";
+  }
+  $("fh-dias").innerHTML = html;
+}
+$("chofer-fecha-btn").addEventListener("click", function(){
+  var panel = $("panel-fh");
+  panel.hidden = !panel.hidden;
+  this.setAttribute("aria-expanded", String(!panel.hidden));
+  if (!panel.hidden) pintarSelectorFH();
+});
+$("fh-anterior").addEventListener("click", function(){
+  if (estado.fhDesplazamiento > 0) { estado.fhDesplazamiento--; pintarCalendarioFH(); }
+});
+$("fh-siguiente").addEventListener("click", function(){
+  estado.fhDesplazamiento++; pintarCalendarioFH();
+});
+$("fh-dias").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-fh-dia]"); if (!b || b.disabled) return;
+  var actual = estado.choferFH ? new Date(estado.choferFH) : ahoraMexico();
+  var p = b.dataset.fhDia.split("-");
+  actual.setFullYear(+p[0], +p[1]-1, +p[2]);
+  ponerChoferFH(actual);
+});
+function ajustarHora(minutos){
+  var d = estado.choferFH ? new Date(estado.choferFH) : ahoraMexico();
+  d.setMinutes(d.getMinutes() + minutos);
+  if (d < ahoraMexico()) d = ahoraMexico();
+  ponerChoferFH(d);
+}
+$("fh-hora-mas").addEventListener("click", function(){ ajustarHora(60); });
+$("fh-hora-menos").addEventListener("click", function(){ ajustarHora(-60); });
+$("fh-min-mas").addEventListener("click", function(){ ajustarHora(5); });
+$("fh-min-menos").addEventListener("click", function(){ ajustarHora(-5); });
+$("chips-cuando").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-cuando]"); if (!b) return;
+  if (b.dataset.cuando === "ahora") ponerChoferFH(null);
+  else if (b.dataset.cuando === "hora") ponerChoferFH(new Date(ahoraMexico().getTime() + 3600000));
+  else { var m = ahoraMexico(); m.setDate(m.getDate() + 1); m.setHours(9,0,0,0); ponerChoferFH(m); }
+});
+ponerChoferFH(ahoraMexico());
+
+$("btn-confirmar-chofer").addEventListener("click", function(){
+  if (!estado.destino) return;
+  aviso("aviso-chofer", null);
+  var datos = {
+    hotel: "camino-real-polanco",
+    destino: estado.destino.destino,
+    vehiculo: estado.vehiculo,
+    forma_pago: estado.pago
+  };
+  var fh = estado.choferFH;
+  if (fh) datos.fecha_hora = new Date(fh).toISOString();
+  var btn = $("btn-confirmar-chofer");
+  cargando(btn, true, "Reservando…");
+  api("cliente_reservar_chofer", datos).then(function(res){
+    cargando(btn, false); pintarResumenChofer();
+    exigirOk(res, "No pudimos completar la reserva del traslado.");
+    var s = res.servicio || {};
+    estado.historial = null;
+    abrirModal("Traslado reservado",
+      selloExito() +
+      '<p class="centrado">Su traslado quedó registrado' +
+      (s.folio ? ' con el folio <strong style="color:var(--marfil)">' + esc(s.folio) + "</strong>" : "") + ".</p>" +
+      '<div style="margin-top:18px">' +
+      filaDato("Destino", s.destino || datos.destino) +
+      filaDato("Vehículo", s.vehiculo || datos.vehiculo) +
+      filaDato("Cuándo", s.fecha_servicio ? fechaBonita(s.fecha_servicio, true) : (fh ? fechaBonita(datos.fecha_hora, true) : "Lo antes posible")) +
+      filaDato("Forma de pago", s.forma_pago || datos.forma_pago) +
+      filaDato("Precio final", dinero(s.tarifa != null ? s.tarifa : precioDe(estado.destino, estado.vehiculo))) +
+      filaDato("Estado", s.estado || "Registrado") +
+      "</div>" +
+      (s.chofer_asignado ? htmlCredencial(s.chofer_asignado, false)
+        : "<p style='margin-top:14px'>En cuanto el rol asigne a su chofer, su credencial aparecerá aquí y en su historial.</p>") +
+      "<p style='margin-top:14px'>El traslado está sujeto a disponibilidad del rol de choferes. Puede verlo o cancelarlo en su historial.</p>",
+      [{texto:"Ver mi historial", clase:"btn-oro", accion:function(){ cerrarModal(); irASeccion("historial"); }},
+       {texto:"Listo", clase:"btn-vidrio", accion:cerrarModal}]);
+  }).catch(function(err){
+    cargando(btn, false); pintarResumenChofer();
+    aviso("aviso-chofer", err.message);
+  });
+});
+
+
+/* ---------- eventos ---------- */
+var EVENTOS_URL = "https://esteban1092.github.io/demo-wallet-turistica/eventos-mexico.json";
+function cargarEventos(){
+  if (estado.eventos) { pintarEventos(); return; }
+  aviso("aviso-eventos", null);
+  $("eventos-contenido").innerHTML =
+    '<div class="estado-vacio vidrio" style="border-radius:26px">Cargando eventos de la Ciudad de México…</div>';
+  $("btn-mas-eventos").hidden = true;
+  $("eventos-cuenta").textContent = "";
+  fetch(EVENTOS_URL, {headers: {"Accept": "application/json"}}).then(function(r){
+    if (!r.ok) throw new Error("El servidor de eventos respondió " + r.status + ".");
+    return r.json();
+  }).then(function(datos){
+    var lista = datos && Array.isArray(datos.events) ? datos.events : null;
+    if (!lista) throw new Error("La lista de eventos llegó en un formato inesperado.");
+    var hoy = hoyISO();
+    estado.eventos = lista.filter(function(ev){
+      return ev && ev.city === "Ciudad de México" && String(ev.date || "") >= hoy;
+    }).sort(function(a, b){ return String(a.date).localeCompare(String(b.date)); });
+    pintarEventos();
+  }).catch(function(err){
+    estado.eventos = null;
+    $("eventos-contenido").innerHTML =
+      '<div class="estado-vacio vidrio" style="border-radius:26px">' +
+      "No pudimos cargar los eventos reales. " + esc(err.message) +
+      '<br><button class="btn btn-vidrio btn-chico" type="button" id="btn-reintentar-eventos">Reintentar</button></div>';
+    var b = $("btn-reintentar-eventos");
+    if (b) b.addEventListener("click", cargarEventos);
+  });
+}
+function eventosFiltrados(){
+  var filtro = $("buscar-evento").value.trim().toLowerCase();
+  var hoy = hoyISO();
+  var manana = aISOFecha(new Date(Date.now() + 86400000));
+  return (estado.eventos || []).filter(function(ev){
+    if (estado.eventosCuando === "hoy" && ev.date !== hoy) return false;
+    if (estado.eventosCuando === "manana" && ev.date !== manana) return false;
+    if (!filtro) return true;
+    return (String(ev.name || "") + " " + String(ev.venue || "") + " " + String(ev.type || ""))
+      .toLowerCase().indexOf(filtro) >= 0;
+  });
+}
+function pintarEventos(){
+  var lista = eventosFiltrados();
+  var visibles = lista.slice(0, estado.eventosVisibles);
+  if (!lista.length) {
+    var cuando = estado.eventosCuando === "hoy" ? "hoy" : estado.eventosCuando === "manana" ? "mañana" : "";
+    $("eventos-contenido").innerHTML =
+      '<div class="estado-vacio vidrio" style="border-radius:26px">' +
+      ($("buscar-evento").value.trim()
+        ? "Ningún evento coincide con su búsqueda."
+        : "No hay eventos publicados en la Ciudad de México" + (cuando ? " para " + cuando : "") +
+          ". Pruebe con «Todos» para ver los próximos.") + "</div>";
+  } else {
+    $("eventos-contenido").innerHTML = '<div class="rejilla-eventos">' + visibles.map(function(ev){
+      var idx = estado.eventos.indexOf(ev);
+      return '<article class="vidrio evento">' +
+        '<span class="fecha-chip">' + esc(ev.dates || fechaCorta(ev.date)) + "</span>" +
+        "<h4>" + esc(ev.name || "Evento") + "</h4>" +
+        '<p class="lugar"><svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>' +
+        esc(ev.venue || "Lugar por confirmar") + "</p>" +
+        (ev.type ? '<p class="tipo">' + esc(ev.type) + "</p>" : "") +
+        '<button class="btn btn-oro btn-chico" type="button" data-pedir-traslado="' + idx + '">Pedir traslado</button>' +
+        "</article>";
+    }).join("") + "</div>";
+  }
+  $("btn-mas-eventos").hidden = lista.length <= estado.eventosVisibles;
+  $("eventos-cuenta").textContent = lista.length
+    ? "Mostrando " + visibles.length + " de " + lista.length + " eventos en la Ciudad de México."
+    : "";
+}
+$("buscar-evento").addEventListener("input", function(){
+  estado.eventosVisibles = 12;
+  if (estado.eventos) pintarEventos();
+});
+$("chips-eventos").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-cuando-evento]"); if (!b) return;
+  estado.eventosCuando = b.dataset.cuandoEvento;
+  estado.eventosVisibles = 12;
+  document.querySelectorAll("#chips-eventos button").forEach(function(x){
+    x.classList.toggle("elegida", x === b);
+  });
+  if (estado.eventos) pintarEventos();
+});
+$("btn-mas-eventos").addEventListener("click", function(){
+  estado.eventosVisibles += 12;
+  pintarEventos();
+});
+$("eventos-contenido").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-pedir-traslado]"); if (!b) return;
+  var ev = (estado.eventos || [])[+b.dataset.pedirTraslado]; if (!ev) return;
+  var claves = {auditorio: "auditorio", gnp: "gnp", arena: "arena", azteca: "azteca"};
+  var clave = ev.dest ? claves[String(ev.dest).toLowerCase()] : null;
+  var tarifa = null;
+  if (clave) {
+    tarifa = tarifasHotel().filter(function(t){
+      var campos = [t.destino, t.id, t.clave, t.dest, t.codigo]
+        .map(function(v){ return String(v || "").toLowerCase(); }).join(" ");
+      return campos.indexOf(clave) >= 0;
+    })[0] || null;
+  }
+  irASeccion("chofer");
+  window.scrollTo({top: 0, behavior: "smooth"});
+  if (tarifa) {
+    estado.destino = tarifa;
+    $("buscar-destino").value = "";
+    pintarDestinos();
+    pintarResumenChofer();
+    toast("Traslado a " + (ev.venue || ev.name) + " listo: revise vehículo, fecha y pago, y confirme.");
+  } else {
+    estado.destino = null;
+    $("buscar-destino").value = ev.venue || ev.name || "";
+    if (estado.catalogo) pintarDestinos();
+    pintarResumenChofer();
+    toast("Buscamos «" + (ev.venue || ev.name) + "» en los destinos del hotel. Elija el destino que corresponda para ver su tarifa final.");
+  }
+});
+
+
+/* ---------- credencial del chofer asignado ---------- */
+var credencialesChofer = {};
+var contadorCredencial = 0;
+function iniciales(nombre){
+  return String(nombre || "?").trim().split(/\s+/).slice(0,2).map(function(x){ return x.charAt(0).toUpperCase(); }).join("") || "?";
+}
+function htmlCredencial(ch, grande){
+  if (!ch) return "";
+  var foto = ch.foto
+    ? '<img class="foto" src="' + esc(ch.foto) + '" alt="Foto de ' + esc(ch.nombre || "su chofer") + '">'
+    : '<div class="iniciales" aria-hidden="true">' + esc(iniciales(ch.nombre)) + "</div>";
+  var detalles = "";
+  if (ch.vehiculo) detalles += "<div><dt>Carro</dt><dd>" + esc(ch.vehiculo) + "</dd></div>";
+  if (ch.color) detalles += "<div><dt>Color</dt><dd>" + esc(ch.color) + "</dd></div>";
+  if (ch.placas) detalles += "<div><dt>Placas</dt><dd>" + esc(ch.placas) + "</dd></div>";
+  var boton = "";
+  if (!grande) {
+    var clave = "cred-" + (++contadorCredencial);
+    credencialesChofer[clave] = ch;
+    boton = '<button class="btn btn-oro btn-ver-credencial" type="button" data-ver-credencial="' + clave + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.1"/><path d="M5.8 16.4c.6-1.4 1.5-2.1 2.7-2.1s2.1.7 2.7 2.1M14.5 9.5h4M14.5 13h4"/></svg>' +
+      "Ver credencial</button>";
+  }
+  return '<div class="credencial-chofer' + (grande ? " credencial-grande" : "") + '">' +
+    '<div class="credencial-cab">' + foto +
+    '<div class="datos"><div class="etiqueta">Su chofer asignado</div>' +
+    '<div class="nombre">' + esc(ch.nombre || "Chofer del rol") + "</div>" +
+    '<div class="folio-linea">Folio ' + esc(ch.folio || "—") + "</div></div></div>" +
+    (detalles ? '<dl class="credencial-detalles">' + detalles + "</dl>" : "") +
+    boton + "</div>";
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-ver-credencial]"); if (!b) return;
+  var ch = credencialesChofer[b.dataset.verCredencial]; if (!ch) return;
+  abrirModal("Credencial de su chofer", htmlCredencial(ch, true),
+    [{texto:"Listo", clase:"btn-oro", accion:cerrarModal}]);
+});
+function servicioActivo(){
+  var lista = (estado.historial && estado.historial.chofer) || [];
+  return lista.filter(function(x){ return /pendiente|asignado|aceptado|en_curso|en curso/i.test(String(x.estado || "")); })[0] || null;
+}
+function asegurarHistorial(){
+  if (estado.historial) return Promise.resolve(estado.historial);
+  return api("cliente_historial", {}).then(function(res){
+    exigirOk(res, "No pudimos cargar sus servicios.");
+    estado.historial = {chofer: res.chofer || []};
+    return estado.historial;
+  });
+}
+
+/* ---------- asistente IA (solo Camino Real, datos reales) ---------- */
+
+/* ---------- Aura: orbe, sonidos y micrófono ---------- */
+var camiAudio = null, camiSilenciado = false;
+function camiSonido(tipo){
+  if (camiSilenciado) return;
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!camiAudio) camiAudio = new AC();
+    if (camiAudio.state === "suspended") camiAudio.resume();
+    var t = camiAudio.currentTime;
+    var notas = tipo === "enviar" ? [[660,0],[880,.07]]
+      : tipo === "responder" ? [[880,0],[1174.66,.09],[1567.98,.18]]
+      : tipo === "pop" ? [[523.25,0],[783.99,.06]]
+      : [[783.99,0],[1046.5,.08]];
+    notas.forEach(function(n){
+      var o = camiAudio.createOscillator(), g = camiAudio.createGain();
+      o.type = "sine"; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t + n[1]);
+      g.gain.exponentialRampToValueAtTime(0.12, t + n[1] + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + 0.32);
+      o.connect(g); g.connect(camiAudio.destination);
+      o.start(t + n[1]); o.stop(t + n[1] + 0.36);
+    });
+  }catch(e){}
+}
+function camiEstado(clase, ms){
+  document.querySelectorAll("[data-cami-orbe]").forEach(function(o){
+    o.classList.remove("pensando","hablando");
+    if (clase) o.classList.add(clase);
+  });
+  if (clase && ms) setTimeout(function(){ camiEstado(null); }, ms);
+}
+document.querySelectorAll("[data-cami-orbe]").forEach(function(o){
+  o.addEventListener("click", function(){
+    camiSonido("pop");
+    o.classList.remove("tocado"); void o.offsetWidth; o.classList.add("tocado");
+    if (navigator.vibrate) navigator.vibrate(18);
+  });
+});
+(function(){
+  var sec = $("seccion-asistente");
+  function seguir(e){
+    var r = sec.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / Math.max(r.width,1) - .5) * 14;
+    var y = ((e.clientY - r.top) / Math.max(r.height,1) - .5) * 10;
+    document.querySelectorAll("[data-cami-orbe]").forEach(function(o){
+      o.style.setProperty("--mx", x.toFixed(1) + "px");
+      o.style.setProperty("--my", y.toFixed(1) + "px");
+    });
+  }
+  sec.addEventListener("pointermove", seguir);
+})();
+$("cami-empezar").addEventListener("click", function(){
+  camiSonido("hola");
+  $("cami-bienvenida").hidden = true;
+  $("cami-chatwrap").hidden = false;
+  prepararAsistente();
+  $("ia-entrada").focus();
+});
+$("cami-silencio").addEventListener("click", function(){
+  camiSilenciado = !camiSilenciado;
+  this.setAttribute("aria-pressed", String(camiSilenciado));
+  this.setAttribute("aria-label", camiSilenciado ? "Activar sonidos de Aura" : "Silenciar sonidos de Aura");
+  if (!camiSilenciado) camiSonido("pop");
+});
+$("cami-mic").addEventListener("click", function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ toast("Este navegador no permite hablarle a Aura; escríbale su pregunta."); return; }
+  var btn = this, rec = new SR();
+  rec.lang = "es-MX"; rec.interimResults = false; rec.maxAlternatives = 1;
+  btn.classList.add("escuchando"); camiEstado("pensando");
+  rec.onresult = function(e){
+    var texto = e.results[0][0].transcript.trim();
+    if (!texto) return;
+    $("ia-entrada").value = texto;
+    $("ia-form").requestSubmit();
+  };
+  rec.onerror = function(){ toast("No le escuché bien; inténtelo de nuevo o escríbalo."); };
+  rec.onend = function(){ btn.classList.remove("escuchando"); camiEstado(null); };
+  try{ rec.start(); }catch(e){ btn.classList.remove("escuchando"); camiEstado(null); }
+});
+
+var iaSaludado = false;
+function iaMensaje(texto, mio, htmlExtra){
+  var caja = $("ia-chat");
+  var d = document.createElement("div");
+  d.className = "ia-msg " + (mio ? "yo" : "bot");
+  d.innerHTML = esc(texto).replace(/\n/g, "<br>") + (htmlExtra || "");
+  caja.appendChild(d);
+  caja.scrollTop = caja.scrollHeight;
+  if (!mio){ camiEstado("hablando", 2100); camiSonido("responder"); }
+  return d;
+}
+function prepararAsistente(){
+  asegurarHistorial().catch(function(){});
+  if ($("cami-chatwrap").hidden || iaSaludado) return;
+  iaSaludado = true;
+  var nombre = estado.cliente ? String(estado.cliente.nombre || "").split(/\s+/)[0] : "";
+  iaMensaje("Hola" + (nombre ? ", " + nombre : "") + ". Soy Aura, su asistente del Camino Real Polanco. Puedo decirle quién es su chofer asignado, revisar sus servicios pendientes, contarle la historia del hotel o ayudarle si algo salió mal con su traslado.");
+}
+function iaProblema(problema){
+  var act = servicioActivo();
+  var detalle = problema + (act ? " Servicio " + (act.folio || "") + " a " + (act.destino || "") +
+    (act.chofer_asignado ? ", chofer " + act.chofer_asignado.nombre + " (" + act.chofer_asignado.folio + ")" : "") + "." : "");
+  var wa = "https://wa.me/522201545519?text=" + encodeURIComponent("Hola, necesito ayuda con mi traslado de Camino Real Polanco. " + detalle);
+  iaMensaje("Lamento eso. Para resolverlo rápido, envíe un mensaje por WhatsApp al +52 220 154 5519. Ya le dejé el problema escrito, solo toque enviar.",
+    false,
+    '<br><a class="btn btn-oro btn-chico ia-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">Enviar por WhatsApp · +52 220 154 5519</a>');
+}
+function iaResponder(pregunta){
+  camiEstado("pensando");
+  var q = pregunta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return asegurarHistorial().then(function(){
+    var act = servicioActivo();
+    var lista = (estado.historial && estado.historial.chofer) || [];
+    if (/no llego|no ha llegado|problema|ayuda|reclamo|queja|tarde|perdid|no aparece|whatsapp|contacto/.test(q)) {
+      iaProblema(pregunta); return;
+    }
+    if (/historia|hotel|cuando abrio|olimpiada|fundad|polanco/.test(q)) {
+      iaMensaje("Camino Real Polanco abrió el 25 de julio de 1968, a tiempo para los Juegos Olímpicos de México 68, y desde entonces es uno de los hoteles emblemáticos de Polanco, en la Ciudad de México. Su rol de choferes atiende a los huéspedes desde la puerta del hotel, como el servicio que usted reservó aquí.");
+      return;
+    }
+    if (/chofer|quien me|quien es|asignado|placas|carro|vehiculo/.test(q)) {
+      if (act && act.chofer_asignado) {
+        var ch = act.chofer_asignado;
+        iaMensaje("Su chofer asignado para el servicio " + (act.folio || "") + " a " + (act.destino || "su destino") +
+          " es " + ch.nombre + ", folio " + ch.folio +
+          (ch.vehiculo ? ", en un " + ch.vehiculo : "") + (ch.color ? " " + ch.color : "") +
+          (ch.placas ? ", placas " + ch.placas : "") + ". Esta es su credencial:",
+          false, htmlCredencial(ch, false));
+      } else if (act) {
+        iaMensaje("Su servicio " + (act.folio || "") + " a " + (act.destino || "su destino") +
+          " está registrado (" + (act.estado || "pendiente") + ") y aún no tiene chofer asignado. En cuanto el rol lo asigne, aquí y en su historial aparecerá su credencial completa.");
+      } else {
+        iaMensaje("Ahora mismo no tiene un servicio activo, así que no hay chofer asignado. Cuando reserve un traslado, le diré quién es su chofer con su credencial, carro y placas.");
+      }
+      return;
+    }
+    if (/pendiente|historial|servicio|reserva|traslado|tengo/.test(q)) {
+      if (!lista.length) { iaMensaje("Todavía no tiene servicios registrados. Puede reservar su primer traslado en la sección Chofer."); return; }
+      var pendientes = lista.filter(function(x){ return /pendiente|asignado|aceptado|en_curso|en curso/i.test(String(x.estado || "")); });
+      var texto = pendientes.length
+        ? "Tiene " + pendientes.length + " servicio(s) pendiente(s): " + pendientes.map(function(x){
+            return (x.folio || "") + " a " + (x.destino || "") + " (" + (x.estado || "") +
+              (x.fecha_servicio ? ", " + fechaBonita(x.fecha_servicio, true) : ", lo antes posible") + ")"; }).join("; ") + "."
+        : "No tiene servicios pendientes. Su último servicio fue " + (lista[0].folio || "") + " a " +
+          (lista[0].destino || "") + " (" + (lista[0].estado || "") + ").";
+      iaMensaje(texto + " El detalle completo está en su Historial.");
+      return;
+    }
+    if (/hola|buenas|gracias/.test(q)) {
+      iaMensaje("Con gusto. ¿Quiere que revise quién es su chofer, sus servicios pendientes o prefiere la historia del hotel?");
+      return;
+    }
+    iaMensaje("Solo puedo ayudarle con Camino Real Polanco y su traslado: su chofer asignado, sus servicios pendientes, la historia del hotel o un problema con su servicio. Si es un problema, escríbamelo y le paso el WhatsApp de ayuda.");
+  }).catch(function(err){
+    iaMensaje("No pude revisar sus servicios ahorita (" + err.message + "). Inténtelo de nuevo en un momento.");
+  }).then(function(){ camiEstado(null); });
+}
+$("ia-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var texto = $("ia-entrada").value.trim();
+  if (!texto) return;
+  $("ia-entrada").value = "";
+  camiSonido("enviar");
+  iaMensaje(texto, true);
+  iaResponder(texto);
+});
+$("ia-chips").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-ia]");
+  if (!b) return;
+  camiSonido("enviar");
+  iaMensaje(b.dataset.ia, true);
+  iaResponder(b.dataset.ia);
+});
+
+/* ---------- historial ---------- */
+function claseChip(estadoTexto){
+  var e = String(estadoTexto || "").toLowerCase();
+  if (/cancel|rechaz|no se|anulad/.test(e)) return "mal";
+  if (/confirm|reservad|complet|finaliz|asignad|en curso|registrad/.test(e)) return "ok";
+  return "espera";
+}
+function esCancelable(estadoTexto){
+  return !/cancel|complet|finaliz|rechaz|anulad/.test(String(estadoTexto || "").toLowerCase());
+}
+function filaDato(k, v){
+  return '<div class="dato-fila"><span>' + esc(k) + "</span><b>" + esc(v == null || v === "" ? "—" : v) + "</b></div>";
+}
+function selloExito(){
+  return '<div class="exito-sello" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>';
+}
+function cargarHistorial(forzar){
+  if (estado.historial && !forzar) { pintarHistorial(); return; }
+  aviso("aviso-historial", null);
+  $("historial-contenido").innerHTML =
+    '<div class="estado-vacio vidrio" style="border-radius:26px">Cargando su historial…</div>';
+  api("cliente_historial", {}).then(function(res){
+    exigirOk(res, "No pudimos cargar su historial.");
+    estado.historial = {chofer: res.chofer || []};
+    pintarHistorial();
+  }).catch(function(err){
+    $("historial-contenido").innerHTML =
+      '<div class="estado-vacio vidrio" style="border-radius:26px">' + esc(err.message) +
+      '<br><button class="btn btn-vidrio btn-chico" type="button" id="btn-reintentar-historial">Reintentar</button></div>';
+    var b = $("btn-reintentar-historial");
+    if (b) b.addEventListener("click", function(){ cargarHistorial(true); });
+  });
+}
+function pintarHistorial(){
+  var h = estado.historial || {chofer:[]};
+  var html = "";
+  html += '<div class="grupo-historial"><h4>Traslados con chofer</h4>';
+  if (!h.chofer.length) {
+    html += '<div class="estado-vacio vidrio" style="border-radius:26px">Aún no tiene traslados. Cuando reserve uno, aparecerá aquí para volver a reservarlo en un toque.</div>';
+  } else {
+    html += '<div class="tarjetas-historial">' + h.chofer.map(function(s, i){
+      return '<article class="vidrio reserva">' +
+        '<div class="cab"><div><div class="titulo">' + esc(s.destino || "Traslado") + '</div>' +
+        '<div class="folio">Folio ' + esc(s.folio || "—") + "</div></div>" +
+        '<span class="chip ' + claseChip(s.estado) + '">' + esc(s.estado || "Registrado") + "</span></div>" +
+        "<dl>" +
+        "<dt>Vehículo</dt><dd>" + esc(s.vehiculo || "—") + "</dd>" +
+        "<dt>Cuándo</dt><dd>" + esc(s.fecha_servicio ? fechaBonita(s.fecha_servicio, true) : "Lo antes posible") + "</dd>" +
+        "<dt>Pago</dt><dd>" + esc(s.forma_pago || "—") + "</dd>" +
+        "<dt>Precio final</dt><dd>" + esc(dinero(s.tarifa)) + "</dd>" +
+        "</dl>" +
+        (s.chofer_asignado ? htmlCredencial(s.chofer_asignado, false) : "") +
+        '<div class="acciones">' +
+        '<button class="btn btn-oro btn-chico" type="button" data-repetir-chofer="' + i + '">Volver a reservar</button>' +
+        (esCancelable(s.estado) ? '<button class="btn btn-peligro btn-chico" type="button" data-cancelar-chofer="' + i + '">Cancelar</button>' : "") +
+        "</div></article>";
+    }).join("") + "</div>";
+  }
+  html += "</div>";
+  $("historial-contenido").innerHTML = html;
+}
+$("historial-contenido").addEventListener("click", function(e){
+  var h = estado.historial; if (!h) return;
+  var b;
+  if ((b = e.target.closest("[data-repetir-chofer]"))) {
+    var s = h.chofer[+b.dataset.repetirChofer]; if (!s) return;
+    var tarifa = tarifasHotel().filter(function(t){ return t.destino === s.destino; })[0];
+    if (tarifa) estado.destino = tarifa;
+    if (s.vehiculo === "Sedán" || s.vehiculo === "SUV") {
+      estado.vehiculo = s.vehiculo;
+      document.querySelectorAll("#pildoras-vehiculo button").forEach(function(x){
+        x.classList.toggle("elegida", x.dataset.vehiculo === s.vehiculo);
+      });
+    }
+    if (s.forma_pago) {
+      estado.pago = s.forma_pago;
+      document.querySelectorAll("#pildoras-pago button").forEach(function(x){
+        x.classList.toggle("elegida", x.dataset.pago === s.forma_pago);
+      });
+    }
+    ponerChoferFH(null);
+    $("buscar-destino").value = "";
+    pintarDestinos(); pintarResumenChofer();
+    irASeccion("chofer");
+    toast(tarifa ? "Listo: revisamos destino, vehículo y pago. Solo confirme."
+                 : "Ese destino ya no está en el catálogo; elija uno de la lista.");
+  }
+  if ((b = e.target.closest("[data-cancelar-chofer]"))) {
+    var sc = h.chofer[+b.dataset.cancelarChofer]; if (!sc) return;
+    confirmarCancelar("chofer", sc.folio, "el traslado a " + (sc.destino || "su destino"));
+  }
+});
+function confirmarCancelar(tipo, id, descripcion){
+  abrirModal("Cancelar reserva",
+    "<p>¿Seguro que quiere cancelar " + esc(descripcion) + "? Esta acción no se puede deshacer y no tiene costo.</p>",
+    [{texto:"Sí, cancelar", clase:"btn-peligro", accion:function(btn){
+        cargando(btn, true, "Cancelando…");
+        api("cliente_cancelar", {tipo: tipo, id: id}).then(function(res){
+          exigirOk(res, "No pudimos cancelar la reserva.");
+          cerrarModal();
+          toast("Reserva cancelada.");
+          cargarHistorial(true);
+        }).catch(function(err){
+          cargando(btn, false);
+          toast(err.message);
+        });
+      }},
+     {texto:"No, conservarla", clase:"btn-vidrio", accion:cerrarModal}]);
+}
+
+/* ---------- mi cuenta ---------- */
+function pintarCuenta(){
+  var c = estado.cliente; if (!c) return;
+  $("cuenta-nombre-actual").textContent = c.nombre || "—";
+  $("cuenta-correo-actual").textContent = c.correo || "—";
+  $("cuenta-verificado").textContent = c.correo_verificado ? "Verificado" : "Pendiente de verificación";
+  $("fila-reenviar").hidden = !!c.correo_verificado;
+  $("cuenta-nombre").value = c.nombre || "";
+  var sw = $("interruptor-marketing");
+  sw.classList.toggle("encendido", !!c.acepta_marketing);
+  sw.setAttribute("aria-checked", String(!!c.acepta_marketing));
+  if (c.tiene_wallet) {
+    $("wallet-estado").textContent = "Su pase de cliente ya está creado. Si cambió de teléfono, vuelva a agregarlo desde aquí.";
+    $("btn-wallet").textContent = "Abrir mi pase en Google Wallet";
+  }
+}
+$("btn-wallet").addEventListener("click", function(){
+  var btn = this;
+  aviso("aviso-cuenta", null);
+  cargando(btn, true, "Creando su pase…");
+  api("cliente_wallet", {}).then(function(res){
+    cargando(btn, false);
+    exigirOk(res, "La billetera no está disponible todavía.");
+    if (estado.cliente) estado.cliente.tiene_wallet = true;
+    pintarCuenta();
+    if (res.wallet_url) window.open(res.wallet_url, "_blank", "noopener");
+  }).catch(function(err){
+    cargando(btn, false);
+    aviso("aviso-cuenta", err.message);
+  });
+});
+function actualizarCuenta(datos, btn, mensajeOk, alTerminar){
+  aviso("aviso-cuenta", null);
+  cargando(btn, true, "Guardando…");
+  return api("cliente_actualizar", datos).then(function(res){
+    cargando(btn, false);
+    exigirOk(res, "No pudimos guardar el cambio.");
+    if (res.cliente) {
+      estado.cliente = res.cliente;
+      var primerNombre = String(res.cliente.nombre || "").trim().split(/\s+/)[0] || "";
+      $("saludo-titulo").innerHTML = "Hola, <em>" + esc(primerNombre) + "</em>";
+      pintarCuenta();
+    }
+    if (mensajeOk) toast(mensajeOk);
+    if (alTerminar) alTerminar(res);
+    return res;
+  }).catch(function(err){
+    cargando(btn, false);
+    aviso("aviso-cuenta", err.message);
+    throw err;
+  });
+}
+$("btn-guardar-nombre").addEventListener("click", function(){
+  var nombre = $("cuenta-nombre").value.trim();
+  if (nombre.length < 3) { aviso("aviso-cuenta", "Escriba su nombre completo."); return; }
+  actualizarCuenta({nombre: nombre}, this, "Nombre actualizado.").catch(function(){});
+});
+$("btn-guardar-correo").addEventListener("click", function(){
+  var correo = $("cuenta-correo-nuevo").value.trim();
+  var codigo = $("cuenta-codigo-correo").value.trim();
+  if (!correoValido(correo)) { aviso("aviso-cuenta", "Escriba un correo nuevo válido."); return; }
+  if (!/^\d{6}$/.test(codigo)) { aviso("aviso-cuenta", "Escriba su código actual de 6 dígitos para confirmar."); return; }
+  var self = this;
+  actualizarCuenta({correo: correo, codigo_actual: codigo}, self,
+    "Correo actualizado. Queda pendiente de verificación.").then(function(){
+      $("cuenta-correo-nuevo").value = ""; $("cuenta-codigo-correo").value = "";
+    }).catch(function(){});
+});
+$("btn-guardar-codigo").addEventListener("click", function(){
+  var actual = $("cuenta-codigo-actual").value.trim();
+  var nuevo = $("cuenta-codigo-nuevo").value.trim();
+  if (!/^\d{6}$/.test(actual)) { aviso("aviso-cuenta", "Escriba su código actual de 6 dígitos."); return; }
+  var debil = codigoDebil(nuevo);
+  if (debil) { aviso("aviso-cuenta", debil); return; }
+  if (actual === nuevo) { aviso("aviso-cuenta", "El código nuevo debe ser distinto al actual."); return; }
+  actualizarCuenta({codigo_actual: actual, codigo_nuevo: nuevo}, this,
+    "Código actualizado. Úselo la próxima vez que entre.").then(function(){
+      $("cuenta-codigo-actual").value = ""; $("cuenta-codigo-nuevo").value = "";
+    }).catch(function(){});
+});
+["cuenta-codigo-correo","cuenta-codigo-actual","cuenta-codigo-nuevo"].forEach(function(id){
+  $(id).addEventListener("input", function(){ this.value = this.value.replace(/\D/g,"").slice(0,6); });
+});
+$("interruptor-marketing").addEventListener("click", function(){
+  var nuevoValor = !this.classList.contains("encendido");
+  var self = this;
+  aviso("aviso-cuenta", null);
+  api("cliente_actualizar", {acepta_marketing: nuevoValor}).then(function(res){
+    exigirOk(res, "No pudimos guardar su preferencia.");
+    if (res.cliente) estado.cliente = res.cliente;
+    else if (estado.cliente) estado.cliente.acepta_marketing = nuevoValor;
+    pintarCuenta();
+    toast(nuevoValor ? "Recibirá novedades y promociones por correo."
+                     : "Listo: no le enviaremos novedades ni promociones.");
+  }).catch(function(err){ aviso("aviso-cuenta", err.message); });
+});
+$("btn-reenviar").addEventListener("click", function(){
+  var btn = this;
+  cargando(btn, true, "Solicitando…");
+  api("cliente_reenviar_verificacion", {}).then(function(res){
+    cargando(btn, false);
+    var texto = (res && res.estado) ||
+      (res && res.ok ? "Solicitud registrada." : "No pudimos registrar la solicitud.");
+    $("reenviar-estado").textContent = texto;
+    toast(texto);
+  }).catch(function(err){
+    cargando(btn, false);
+    $("reenviar-estado").textContent = err.message;
+  });
+});
+function cerrarSesion(){
+  api("cliente_salir", {}).catch(function(){}).then(function(){
+    salirAlAcceso();
+    toast("Sesión cerrada. Hasta pronto.");
+  });
+}
+$("btn-salir").addEventListener("click", cerrarSesion);
+$("btn-salir-top").addEventListener("click", cerrarSesion);
+
+$("btn-eliminar").addEventListener("click", function(){
+  abrirModal("Eliminar mi cuenta",
+    "<p>Esto borra su cuenta y sus datos de forma definitiva. Sus reservas futuras asociadas a la cuenta dejarán de estar disponibles aquí.</p>" +
+    '<div class="campo" style="margin-top:18px"><label for="eliminar-codigo">Confirme con su código de 6 dígitos</label>' +
+    '<input class="entrada" id="eliminar-codigo" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="6 dígitos"></div>' +
+    '<p id="eliminar-error" style="color:#ffb3ab"></p>',
+    [{texto:"Eliminar definitivamente", clase:"btn-peligro", accion:function(btn){
+        var codigo = ($("eliminar-codigo").value || "").trim();
+        if (!/^\d{6}$/.test(codigo)) {
+          $("eliminar-error").textContent = "Escriba su código de 6 dígitos para confirmar.";
+          return;
+        }
+        cargando(btn, true, "Eliminando…");
+        api("cliente_eliminar", {codigo: codigo}).then(function(res){
+          exigirOk(res, "No pudimos eliminar su cuenta.");
+          cerrarModal();
+          salirAlAcceso();
+          toast("Su cuenta fue eliminada.");
+        }).catch(function(err){
+          cargando(btn, false);
+          $("eliminar-error").textContent = err.message;
+        });
+      }},
+     {texto:"Cancelar", clase:"btn-vidrio", accion:cerrarModal}]);
+  var inp = $("eliminar-codigo");
+  if (inp) {
+    inp.addEventListener("input", function(){ this.value = this.value.replace(/\D/g,"").slice(0,6); });
+    setTimeout(function(){ inp.focus(); }, 350);
+  }
+});
+
+
+/* ---------- avisos de cercanía ---------- */
+var HOTEL_CERCANIA = {lat: 19.42763, lng: -99.17939};
+var UMBRALES_CERCANIA = [15, 5, 1];
+var cercania = {
+  watchId: null,
+  activa: false,
+  distanciaKm: null,
+  avisados: {},
+  primeraLectura: true
+};
+function cercaniaPreferencia(){
+  try { return window.localStorage.getItem("clientes_cercania_activada") === "1"; }
+  catch (e) { return false; }
+}
+function guardarCercaniaPreferencia(activa){
+  try { window.localStorage.setItem("clientes_cercania_activada", activa ? "1" : "0"); }
+  catch (e) {}
+}
+function distanciaKm(lat1, lng1, lat2, lng2){
+  var rad = Math.PI / 180;
+  var dLat = (lat2 - lat1) * rad;
+  var dLng = (lng2 - lng1) * rad;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
+    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function formatoDistancia(km){
+  if (km == null || isNaN(km)) return "—";
+  if (km < 1) return Math.max(10, Math.round(km * 1000 / 10) * 10).toLocaleString("es-MX") + " m";
+  if (km < 10) return km.toLocaleString("es-MX", {minimumFractionDigits:1, maximumFractionDigits:1}) + " km";
+  return Math.round(km).toLocaleString("es-MX") + " km";
+}
+function pintarCercania(){
+  var bloque = $("bloque-cercania");
+  if (!bloque) return;
+  bloque.classList.toggle("activa", cercania.activa);
+  var estadoEl = $("cercania-estado");
+  estadoEl.textContent = cercania.activa ? "Activo" : (cercaniaPreferencia() ? "En pausa" : "Desactivado");
+  estadoEl.classList.toggle("activo", cercania.activa);
+  $("btn-cercania-activar").hidden = cercania.activa;
+  $("btn-cercania-activar").textContent = cercaniaPreferencia() ? "Reanudar avisos de cercanía" : "Activar avisos de cercanía";
+  $("btn-cercania-desactivar").hidden = !cercania.activa && !cercaniaPreferencia();
+  $("cercania-distancia").textContent = formatoDistancia(cercania.distanciaKm);
+  document.querySelectorAll("[data-umbral]").forEach(function(chip){
+    var umbral = Number(chip.dataset.umbral);
+    chip.classList.toggle("alcanzado", cercania.distanciaKm != null && cercania.distanciaKm <= umbral);
+  });
+  var punto = $("cercania-punto");
+  if (punto) {
+    if (cercania.distanciaKm == null) {
+      punto.style.left = "50%"; punto.style.top = "12px";
+    } else {
+      /* Escala logarítmica: 40 km en el borde, el hotel en el centro. */
+      var proporcion = Math.min(1, Math.log10(cercania.distanciaKm + 1) / Math.log10(41));
+      var radio = 8 + proporcion * 72;
+      punto.style.left = (89 + radio * .62) + "px";
+      punto.style.top = (89 - radio * .78) + "px";
+    }
+  }
+}
+function mensajeCercania(umbral, km){
+  if (umbral === 15) return {
+    titulo: "Ya viene en camino",
+    texto: "Está a " + formatoDistancia(km) + " de Camino Real Polanco. Le avisaremos otra vez a los 5 km."
+  };
+  if (umbral === 5) return {
+    titulo: "Ya está cerca",
+    texto: "Está a " + formatoDistancia(km) + " de Camino Real Polanco. Es buen momento para preparar su llegada o su traslado."
+  };
+  return {
+    titulo: "Ya casi llega",
+    texto: "Está a " + formatoDistancia(km) + " de Camino Real Polanco. Su hotel ya está a unos minutos."
+  };
+}
+function avisarCercania(umbral, km){
+  var mensaje = mensajeCercania(umbral, km);
+  var alerta = $("cercania-alerta");
+  alerta.innerHTML = "<strong>" + esc(mensaje.titulo) + "</strong>" + esc(mensaje.texto);
+  alerta.classList.add("visible");
+  toast(mensaje.titulo + ": " + mensaje.texto);
+  if ("Notification" in window && Notification.permission === "granted") {
+    try {
+      new Notification("Clientes · Camino Real Polanco", {
+        body: mensaje.titulo + ". " + mensaje.texto,
+        tag: "cercania-camino-real-" + umbral,
+        renotify: true
+      });
+    } catch (e) {
+      /* Algunos teléfonos solo permiten notificaciones con la web abierta;
+         el aviso dentro de la web ya quedó visible. */
+    }
+  }
+  if (navigator.vibrate) { try { navigator.vibrate([90, 50, 90]); } catch (e) {} }
+}
+function procesarUbicacionCercania(posicion){
+  var km = distanciaKm(
+    posicion.coords.latitude, posicion.coords.longitude,
+    HOTEL_CERCANIA.lat, HOTEL_CERCANIA.lng
+  );
+  var anterior = cercania.distanciaKm;
+  cercania.distanciaKm = km;
+
+  UMBRALES_CERCANIA.forEach(function(umbral){
+    if (km > umbral + Math.max(.35, umbral * .12)) cercania.avisados[umbral] = false;
+  });
+
+  var cruzado = null;
+  UMBRALES_CERCANIA.forEach(function(umbral){
+    var cruzoAhora = anterior != null && anterior > umbral && km <= umbral;
+    var yaEstabaDentro = cercania.primeraLectura && km <= umbral;
+    if ((cruzoAhora || yaEstabaDentro) && !cercania.avisados[umbral]) cruzado = umbral;
+  });
+  /* Si cruza varios de golpe, se avisa el más cercano y los demás quedan marcados. */
+  if (cruzado != null) {
+    UMBRALES_CERCANIA.forEach(function(umbral){
+      if (umbral >= cruzado) cercania.avisados[umbral] = true;
+    });
+    avisarCercania(cruzado, km);
+  }
+  cercania.primeraLectura = false;
+
+  var mensaje = $("cercania-mensaje");
+  if (km <= .3) mensaje.textContent = "Ya está en Camino Real Polanco. Bienvenido.";
+  else if (km <= 1) mensaje.textContent = "Ya casi llega a Camino Real Polanco.";
+  else if (km <= 5) mensaje.textContent = "Ya está cerca de Camino Real Polanco. Le avisaremos al llegar a 1 km.";
+  else if (km <= 15) mensaje.textContent = "Ya viene en camino. Le avisaremos otra vez a los 5 km y a 1 km.";
+  else mensaje.textContent = "Avisos activos. Le avisaremos cuando esté a 15 km, a 5 km y a 1 km de Camino Real Polanco.";
+  pintarCercania();
+}
+function errorCercania(error){
+  var mensaje = $("cercania-mensaje");
+  if (error && error.code === 1) {
+    mensaje.textContent = "No dio permiso de ubicación. Si quiere los avisos, actívelo para este sitio en los ajustes de su navegador y vuelva a tocar Activar.";
+    detenerCercania(true);
+  } else if (error && error.code === 3) {
+    mensaje.textContent = "Estamos buscando su ubicación. Mantenga esta web abierta unos segundos.";
+  } else {
+    mensaje.textContent = "No pudimos obtener su ubicación por ahora. Revise que la ubicación del teléfono esté encendida e inténtelo de nuevo.";
+  }
+  pintarCercania();
+}
+function iniciarCercania(){
+  if (!("geolocation" in navigator)) {
+    $("cercania-mensaje").textContent = "Este navegador no permite obtener la ubicación, así que no podemos calcular su distancia al hotel.";
+    return;
+  }
+  if (cercania.watchId != null) return;
+  cercania.activa = true;
+  cercania.primeraLectura = cercania.distanciaKm == null;
+  $("cercania-mensaje").textContent = "Buscando su ubicación para calcular la distancia a Camino Real Polanco…";
+  pintarCercania();
+  cercania.watchId = navigator.geolocation.watchPosition(
+    procesarUbicacionCercania,
+    errorCercania,
+    {enableHighAccuracy: true, maximumAge: 15000, timeout: 20000}
+  );
+}
+function detenerCercania(guardarPreferencia){
+  if (cercania.watchId != null && "geolocation" in navigator) {
+    navigator.geolocation.clearWatch(cercania.watchId);
+  }
+  cercania.watchId = null;
+  cercania.activa = false;
+  cercania.distanciaKm = null;
+  cercania.avisados = {};
+  cercania.primeraLectura = true;
+  if (guardarPreferencia) guardarCercaniaPreferencia(false);
+  var alerta = $("cercania-alerta");
+  if (alerta) { alerta.classList.remove("visible"); alerta.innerHTML = ""; }
+  var mensaje = $("cercania-mensaje");
+  if (mensaje) mensaje.textContent = cercaniaPreferencia()
+    ? "Avisos en pausa en esta sesión. Toque Reanudar cuando quiera volver a ver su distancia en vivo."
+    : "Active los avisos y esta tarjeta mostrará su distancia en vivo. Solo pediremos su ubicación cuando toque el botón.";
+  pintarCercania();
+}
+function prepararCercania(){
+  pintarCercania();
+  if (!cercaniaPreferencia() || cercania.activa) return;
+  /* Al volver, solo se reanuda si el permiso ya estaba concedido:
+     nunca se pide ubicación al cargar la página. */
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({name: "geolocation"}).then(function(permiso){
+      if (permiso.state === "granted" && estado.cliente) iniciarCercania();
+      else pintarCercania();
+    }).catch(function(){ pintarCercania(); });
+  }
+}
+$("btn-cercania-activar").addEventListener("click", function(){
+  guardarCercaniaPreferencia(true);
+  if ("Notification" in window && Notification.permission === "default") {
+    Notification.requestPermission().catch(function(){});
+  }
+  iniciarCercania();
+});
+$("btn-cercania-desactivar").addEventListener("click", function(){
+  detenerCercania(true);
+  toast("Avisos de cercanía desactivados.");
+});
+
+/* ---------- modales ---------- */
+function abrirModal(titulo, cuerpoHtml, botones){
+  $("modal-titulo").textContent = titulo;
+  $("modal-cuerpo").innerHTML = cuerpoHtml;
+  var pie = $("modal-pie");
+  pie.innerHTML = "";
+  (botones || [{texto:"Entendido", clase:"btn-oro", accion:cerrarModal}]).forEach(function(b){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn " + (b.clase || "btn-vidrio");
+    btn.textContent = b.texto;
+    btn.addEventListener("click", function(){ b.accion(btn); });
+    pie.appendChild(btn);
+  });
+  pie.style.display = botones && botones.length === 0 ? "none" : "";
+  $("fondo-modal").classList.add("abierto");
+  document.body.style.overflow = "hidden";
+}
+function cerrarModal(){
+  $("fondo-modal").classList.remove("abierto");
+  document.body.style.overflow = "";
+}
+$("modal-cerrar").addEventListener("click", cerrarModal);
+$("fondo-modal").addEventListener("click", function(e){ if (e.target === this) cerrarModal(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") cerrarModal(); });
+
+/* ---------- legal ---------- */
+var LEGAL = {
+  privacidad: {
+    titulo: "Aviso de privacidad",
+    cuerpo:
+      "<p>Este aviso explica, en lenguaje claro, qué datos pedimos en Clientes · Camino Real Polanco, para qué los usamos y cómo puede controlarlos.</p>" +
+      "<h4>Qué datos pedimos y para qué</h4><ul>" +
+      "<li><strong>Nombre:</strong> para identificarle en sus reservas de traslado.</li>" +
+      "<li><strong>Correo:</strong> para iniciar sesión, verificar su cuenta y avisarle sobre sus reservas.</li>" +
+      "<li><strong>Código de acceso de 6 dígitos:</strong> su llave para entrar. Se guarda protegido, nunca en texto visible.</li>" +
+      "<li><strong>Datos de cada reserva:</strong> destino, vehículo, fecha y hora y forma de pago elegida. Sirven únicamente para prestar el servicio que pidió.</li>" +
+      "<li><strong>Preferencia de novedades:</strong> solo si usted marca la casilla opcional de promociones.</li>" +
+      "<li><strong>Ubicación para avisos de cercanía:</strong> solo si usted activa esa función. Se usa en su propio dispositivo para calcular la distancia a Camino Real Polanco; no se guarda ni se envía al hotel ni a nuestros servidores.</li></ul>" +
+      "<p>No pedimos datos bancarios ni cobramos en esta web. No vendemos sus datos ni los usamos para publicidad de terceros. Sus datos no se usan para entrenar modelos de inteligencia artificial.</p>" +
+      "<h4>Cuánto tiempo se guardan</h4>" +
+      "<p>Su cuenta y su historial se conservan mientras su cuenta exista. La sesión en su dispositivo dura hasta 30 días o hasta que usted cierre sesión. Si elimina su cuenta desde Mi cuenta, sus datos se borran de forma definitiva.</p>" +
+      "<h4>Quiénes reciben datos para operar el servicio</h4><ul>" +
+      "<li><strong>Neon:</strong> base de datos donde se guarda su cuenta y sus reservas.</li>" +
+      "<li><strong>Vercel:</strong> servidor que procesa las solicitudes de esta web.</li>" +
+      "<li><strong>GitHub Pages:</strong> alojamiento de esta página.</li>" +
+      "<li><strong>El rol de choferes y el hotel:</strong> reciben solo los datos necesarios de la reserva que usted pidió (por ejemplo, su nombre y destino).</li></ul>" +
+      "<h4>Cookies</h4>" +
+      "<p>Usamos una sola cookie esencial de sesión para mantenerle identificado mientras usa la web. No hay cookies de rastreo ni de publicidad, y no le seguimos por otros sitios.</p>" +
+      "<h4>Sus derechos</h4>" +
+      "<p>Desde la sección Mi cuenta puede ver sus datos, corregir su nombre y su correo, cambiar su código, apagar las promociones y eliminar su cuenta con todos sus datos. Si necesita ayuda con cualquier dato, pídala en la recepción del hotel o al personal del rol de choferes.</p>"
+  },
+  terminos: {
+    titulo: "Términos del servicio",
+    cuerpo:
+      "<p>Al crear su cuenta y usar Clientes · Camino Real Polanco usted acepta estos términos.</p>" +
+      "<h4>Qué ofrece esta web</h4>" +
+      "<p>Reservar traslados con los choferes del rol del hotel, ver eventos de la ciudad, consultar su historial y volver a reservar. No es una tienda: en esta web no se realizan pagos.</p>" +
+      "<h4>Precios de traslado</h4>" +
+      "<p>El precio que se muestra antes de confirmar es el precio final del traslado, sin cargos ocultos. Usted paga según la forma que elija al reservar: tarjeta, efectivo o transferencia.</p>" +
+      "<h4>Disponibilidad</h4>" +
+      "<p>Los traslados están sujetos a disponibilidad del rol de choferes. Si algo no puede prestarse, se le informa y la reserva puede cancelarse sin costo.</p>" +
+      "<h4>Sin suscripción</h4>" +
+      "<p>No hay suscripción, membresía ni renovación automática. Solo existen las reservas que usted confirma, una por una.</p>" +
+      "<h4>Cancelaciones</h4>" +
+      "<p>Puede cancelar una reserva desde su historial con un toque, sin costo, antes de que el servicio se preste.</p>" +
+      "<h4>Su cuenta</h4>" +
+      "<p>Usted elige su código de acceso de 6 dígitos y es responsable de cuidarlo. Puede cambiarlo, cerrar sesión y eliminar su cuenta cuando quiera desde Mi cuenta. Si detecta un uso que no reconoce, cambie su código de inmediato.</p>" +
+      "<h4>Uso correcto</h4>" +
+      "<p>Use el servicio con datos reales y para reservas reales. Las cuentas usadas para abusar del servicio pueden suspenderse.</p>"
+  }
+};
+document.addEventListener("click", function(e){
+  var enlace = e.target.closest("[data-legal]");
+  if (!enlace) return;
+  e.preventDefault();
+  var doc = LEGAL[enlace.dataset.legal];
+  if (doc) abrirModal(doc.titulo, doc.cuerpo);
+});
+
+/* ---------- cookies ---------- */
+$("btn-cookies").addEventListener("click", function(){
+  $("cookies").classList.remove("visible");
+});
+
+/* ---------- arranque ---------- */
+otpLogin = crearOTP($("otp-login"), function(){ intentarLogin(); });
+otpRegistro = crearOTP($("otp-registro"), null);
+
+(function iniciar(){
+  pintarResumenChofer();
+  $("cookies").classList.add("visible");
+
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get("verificar");
+  var promesaVerificacion = Promise.resolve();
+  if (token) {
+    promesaVerificacion = api("cliente_verificar_correo", {token: token}).then(function(res){
+      toast(res && res.ok ? "Su correo quedó verificado. Gracias."
+                          : ((res && res.estado) || "No pudimos verificar su correo con ese enlace."));
+    }).catch(function(err){ toast(err.message); }).then(function(){
+      try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    });
+  }
+
+  cargarCatalogo();
+  promesaVerificacion.then(function(){
+    return api("cliente_sesion", {});
+  }).then(function(res){
+    $("cargando").classList.add("oculto");
+    if (res && res.ok && res.cliente) {
+      entrarAlPanel(res.cliente);
+      var cred = params.get("credencial");
+      if (cred) {
+        api("cliente_credencial_chofer", {folio: cred}).then(function(r){
+          if (r && r.ok && r.chofer_asignado) {
+            abrirModal("Credencial de su chofer",
+              htmlCredencial(r.chofer_asignado, true) +
+              (r.servicio ? filaDato("Servicio", r.servicio.folio) + filaDato("Destino", r.servicio.destino) + filaDato("Estado", r.servicio.estado) : ""),
+              [{texto:"Listo", clase:"btn-oro", accion:cerrarModal}]);
+          } else {
+            toast((r && r.estado) || "Esa credencial no corresponde a su servicio.");
+          }
+        }).catch(function(err){ toast(err.message); });
+      }
+    } else if (params.get("credencial")) {
+      toast("Inicie sesión para ver la credencial de su chofer en grande.");
+    }
+  }).catch(function(){
+    $("cargando").classList.add("oculto");
+  });
+})();
+</script>
+</body>
+</html>
