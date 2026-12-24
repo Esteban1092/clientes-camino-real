@@ -450,6 +450,38 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px rgba(0,0,0,.16)}
 @media (prefers-reduced-motion:reduce){nav a,nav button{transition:none}}
 </style>
+<style id="camino-real-nav-abajo">
+/* Navegacion inferior flotante estilo iPhone */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#nav-secciones{position:fixed;left:50%;transform:translateX(-50%);top:auto;
+ bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;
+ width:min(640px,calc(100% - 20px));margin:0;padding:6px;gap:4px;overflow:visible}
+#nav-secciones button{flex:1 1 0;min-width:0;padding:11px 4px;font-size:.82rem;line-height:1.15;white-space:normal;text-align:center}
+#toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#cookies{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#avisos-cuenta #push-avisos{position:static!important}
+</style>
+<style id="camino-real-toast-pro">
+/* Toast pro estilo iPhone: tarjeta glass, no ovalo */
+#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 28px));max-width:440px;
+ padding:13px 16px 13px 13px;border-radius:22px;text-align:left;pointer-events:auto;cursor:pointer;
+ display:flex;align-items:center;gap:12px;
+ background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 42%,rgba(6,35,28,.55)),rgba(8,42,33,.72);
+ border:1px solid rgba(255,255,255,.22);
+ backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 44px rgba(0,0,0,.45);
+ font-size:.92rem;line-height:1.45;color:#f4efe2;
+ transform:translate(-50%,18px) scale(.96);opacity:0;filter:blur(4px);
+ transition:transform .5s cubic-bezier(.2,.9,.25,1.12),opacity .35s ease,filter .35s ease}
+#toast.visible{transform:translate(-50%,0) scale(1);opacity:1;filter:blur(0)}
+#toast .toast-icono{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(150deg,#e7cf9a,#c6a15b);color:#17382d;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.3)}
+#toast .toast-icono svg{width:18px;height:18px}
+#toast.error .toast-icono{background:linear-gradient(150deg,#f0b8a6,#d97757);color:#3d1a10}
+#toast .toast-texto{flex:1 1 auto;min-width:0}
+@media (prefers-reduced-motion:reduce){#toast{transition:opacity .2s ease;filter:none}}
+</style>
 </head>
 <body>
 <div class="orbes" aria-hidden="true"><div class="orbe a"></div><div class="orbe b"></div><div class="orbe c"></div></div>
@@ -678,6 +710,14 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
             </div>
             <p class="ayuda" style="font-size:.85rem;color:var(--marfil-50);margin-top:9px;line-height:1.5">Pague con tarjeta, transferencia, efectivo o cargo a habitación. Si elige cargo a habitación, escriba su número de habitación. En esta web no se cobra nada: usted paga según el método elegido.</p>
           </div>
+          <div class="campo">
+            <label>¿Necesita factura?</label>
+            <div class="pildoras" id="pildoras-facturacion">
+              <button type="button" data-facturacion="no" class="elegida">No</button>
+              <button type="button" data-facturacion="si">Sí, con factura</button>
+            </div>
+            <p class="ayuda" style="font-size:.85rem;color:var(--marfil-50);margin-top:9px;line-height:1.5">Si pide factura, el precio final ya la incluye.</p>
+          </div>
         </div>
 
         <aside class="vidrio panel-tarjeta resumen" aria-label="Resumen del traslado">
@@ -690,6 +730,7 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
           <div class="fila" id="fila-res-habitacion" hidden><span>Habitación</span><b id="res-habitacion">—</b></div>
           <div class="fila"><span>Teléfono</span><b id="res-telefono">—</b></div>
           <div class="fila"><span>Método de pago</span><b id="res-pago">Tarjeta</b></div>
+          <div class="fila" id="fila-res-facturacion" hidden><span>Facturación</span><b>Sí, con factura</b></div>
           <div class="precio-final">
             <small id="res-precio-etiqueta">Precio final</small>
             <div class="monto" id="res-precio">—</div>
@@ -744,6 +785,12 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
           <button class="btn btn-vidrio btn-chico" type="button" id="btn-reenviar">Reenviar verificación</button>
         </div>
         <p class="ayuda" id="reenviar-estado" style="font-size:.88rem;color:var(--marfil-50);margin-top:10px;line-height:1.55"></p>
+      </div>
+
+      <div class="vidrio bloque-cuenta">
+        <h4>Notificaciones</h4>
+        <p class="sub">Reciba un aviso en este dispositivo cuando su chofer sea asignado y cuando su servicio avance.</p>
+        <div id="avisos-cuenta"></div>
       </div>
 
       <div class="vidrio bloque-cuenta">
@@ -863,6 +910,7 @@ var estado = {
   horas: 2,                // servicio por hora: mínimo 2, máximo 10
   vehiculo: "Sedán",
   pago: "Tarjeta",
+  facturacion: false,     // cliente pidio factura: precio final ya la incluye
   eventos: null,
   eventosVisibles: 12,
   historial: null
@@ -931,7 +979,18 @@ function fechaCorta(yyyyMmDd){
 }
 var toastTimer = null;
 function toast(msg){
-  var t = $("toast"); t.textContent = msg; t.classList.add("visible");
+  var t = $("toast"); var texto = String(msg || "");
+  var esError = /error|incorrect|no se pudo|fall|inv[aá]lid|sin conexi/i.test(texto);
+  t.classList.toggle("error", esError);
+  t.innerHTML = "";
+  var icono = document.createElement("span"); icono.className = "toast-icono"; icono.setAttribute("aria-hidden","true");
+  icono.innerHTML = esError
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v8"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
+  var span = document.createElement("span"); span.className = "toast-texto"; span.textContent = texto;
+  t.appendChild(icono); t.appendChild(span);
+  t.onclick = function(){ t.classList.remove("visible"); };
+  requestAnimationFrame(function(){ t.classList.add("visible"); });
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove("visible"); }, 4200);
 }
@@ -1312,9 +1371,12 @@ $("pildoras-evento").addEventListener("click", function(e){
 });
 
 function precioActual(){
-  if (estado.modo === "hora") return POR_HORA[estado.vehiculo] * estado.horas;
-  if (estado.cotizar) return null;
-  return precioConEvento(estado.destino, estado.vehiculo);
+  var base;
+  if (estado.modo === "hora") base = POR_HORA[estado.vehiculo] * estado.horas;
+  else if (estado.cotizar) return null;
+  else base = precioConEvento(estado.destino, estado.vehiculo);
+  if (base == null) return null;
+  return estado.facturacion ? Math.round(base * 1.16 * 100) / 100 : base;
 }
 function pintarResumenChofer(){
   var esHora = estado.modo === "hora";
@@ -1329,6 +1391,10 @@ function pintarResumenChofer(){
         : (estado.destino ? estado.destino.destino : "Elija un destino"));
   $("res-vehiculo").textContent = estado.vehiculo;
   $("res-pago").textContent = pagoTexto(estado.pago);
+  $("fila-res-facturacion").hidden = !estado.facturacion;
+  document.querySelectorAll("#pildoras-facturacion button").forEach(function(x){
+    x.classList.toggle("elegida", (x.dataset.facturacion === "si") === estado.facturacion);
+  });
   var habResumen = $("chofer-habitacion").value.trim();
   $("fila-res-habitacion").hidden = !habResumen && !esCargoHabitacion(estado.pago);
   $("res-habitacion").textContent = habResumen || "Escriba su habitación";
@@ -1430,6 +1496,11 @@ $("pildoras-pago").addEventListener("click", function(e){
   });
   pintarResumenChofer();
 });
+$("pildoras-facturacion").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-facturacion]"); if (!b) return;
+  estado.facturacion = b.dataset.facturacion === "si";
+  pintarResumenChofer();
+});
 $("chofer-fecha").addEventListener("change", pintarResumenChofer);
 $("chofer-habitacion").addEventListener("input", pintarResumenChofer);
 
@@ -1450,6 +1521,7 @@ $("btn-confirmar-chofer").addEventListener("click", function(){
     vehiculo: estado.vehiculo,
     forma_pago: estado.pago,
     metodo_pago: estado.pago,
+    facturacion: !!estado.facturacion,
     telefono: telefonoLimpio(telefono)
   };
   var precio = precioActual();
@@ -1513,6 +1585,7 @@ $("btn-confirmar-chofer").addEventListener("click", function(){
       filaDato("Teléfono", telefonoBonito(s.telefono || datos.telefono)) +
       (datos.habitacion ? filaDato("Habitación", s.habitacion || datos.habitacion) : "") +
       filaDato("Método de pago", pagoTexto(s.forma_pago || datos.forma_pago)) +
+      (datos.facturacion ? filaDato("Facturación", "Sí, con factura") : "") +
       filaDato(datos.por_cotizar ? "Precio" : "Precio final",
         datos.por_cotizar ? "Por cotizar: se lo confirmamos a su teléfono"
           : dinero(s.tarifa != null ? s.tarifa : precio)) +
@@ -2151,7 +2224,9 @@ otpRegistro = crearOTP($("otp-registro"), null);
         if (p === 'granted') suscribir(true); else pintar('bloqueado');
       });
     });
-    document.body.appendChild(b);
+    var slot = document.getElementById('avisos-cuenta');
+    if (slot) { b.style.position='static'; b.style.zIndex='auto'; slot.appendChild(b); }
+    else document.body.appendChild(b);
     pintar(Notification.permission === 'denied' ? 'bloqueado' : 'inactivo');
   }
   function iniciar() {
