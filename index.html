@@ -473,7 +473,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
-          <span><strong>Pague como prefiera:</strong> tarjeta, transferencia, efectivo o cargo a habitación. En esta web no se cobra nada y no hay suscripción ni renovación automática. En eventos, el traslado cuesta el doble: por ejemplo $300 ($600).</span>
+          <span><strong>Pague como prefiera:</strong> tarjeta, transferencia, efectivo o cargo a habitación. En esta web no se cobra nada y no hay suscripción ni renovación automática.</span>
         </li>
       </ul>
     </section>
@@ -587,7 +587,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
               <button class="btn btn-vidrio btn-chico" type="button" id="btn-reintentar-catalogo">Reintentar</button>
             </div>
           </div>
-          <p class="nota-tarifas">Tarifas reales del hotel: <b>Sedán</b> y <b>SUV</b>. En destinos de evento el precio se muestra así: <b>$300 ($600)</b> — normal y, entre paréntesis, el doble en día de evento. ¿Su destino no aparece? Use la opción <b>Cotizar</b> al final de la lista.</p>
+          <p class="nota-tarifas">Tarifas reales del hotel: <b>Sedán</b> y <b>SUV</b>. ¿Su destino no aparece? Use la opción <b>Cotizar</b> al final de la lista.</p>
           <div class="campo" id="campo-cotizar" hidden style="margin-top:18px">
             <label for="destino-libre">Destino a cotizar</label>
             <input class="entrada" id="destino-libre" type="text" placeholder="Escriba su destino…" autocomplete="off">
@@ -596,8 +596,8 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
           <div class="campo" id="campo-evento" hidden style="margin-top:18px">
             <label>¿Es día de evento?</label>
             <div class="pildoras" id="pildoras-evento">
-              <button type="button" data-evento="no" class="elegida">No, tarifa normal</button>
-              <button type="button" data-evento="si">Sí, evento (precio doble)</button>
+              <button type="button" data-evento="no" class="elegida">No</button>
+              <button type="button" data-evento="si">Sí, evento</button>
             </div>
           </div>
           </div>
@@ -691,7 +691,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
     <section class="seccion" id="seccion-eventos">
       <div class="vidrio eventos-cab">
         <h3>Eventos en la <em>Ciudad de México</em></h3>
-        <p class="sub">Reserve su traslado al evento desde Camino Real Polanco. En eventos el precio es el doble y se muestra así: <b style="color:var(--laton-claro)">$300 ($600)</b> — tarifa normal y, entre paréntesis, tarifa de evento. Pague con tarjeta, transferencia, efectivo o cargo a habitación.</p>
+        <p class="sub">Reserve su traslado al evento desde Camino Real Polanco. Pague con tarjeta, transferencia, efectivo o cargo a habitación.</p>
         <div class="aviso-form" id="aviso-eventos" role="alert"></div>
         <div class="campo buscador" style="margin-bottom:0">
           <label for="buscar-evento">Buscar evento o lugar</label>
@@ -914,7 +914,7 @@ var estado = {
   modo: "destino",         // "destino" | "hora"
   destino: null,           // fila de tarifa elegida
   cotizar: false,          // destino fuera de lista: opción Cotizar
-  esEvento: false,         // día de evento: precio doble
+  esEvento: false,         // día de evento
   evento: null,            // evento elegido desde la sección Eventos
   horas: 2,                // servicio por hora: mínimo 2, máximo 10
   vehiculo: "Sedán",
@@ -928,7 +928,7 @@ var estado = {
 
 /* Tarifas reales del hotel (Camino Real Polanco), Sedán / SUV.
    Se usan si el catálogo del servidor no responde; si responde, manda el servidor.
-   evento:true = en día de evento el precio es el doble, p. ej. $300 ($600). */
+   evento:true = destino de evento. */
 var TARIFAS_REALES = [
   {destino:"Auditorio Nacional", zona:"Paseo de la Reforma", sedan:300, suv:450, evento:true},
   {destino:"Antara Polanco", zona:"Polanco", sedan:300, suv:450},
@@ -1278,12 +1278,11 @@ function precioConEvento(tarifa, vehiculo){
   if (p == null) return null;
   return estado.esEvento && esDestinoEvento(tarifa) ? p * 2 : p;
 }
-/* "$300 ($600)": normal y, entre paréntesis, el doble en evento */
+/* Precio de la lista, sin avisos al cliente */
 function precioDobleTexto(tarifa, vehiculo){
   var p = precioDe(tarifa, vehiculo);
   if (p == null) return "—";
-  if (!esDestinoEvento(tarifa)) return dinero(p);
-  return dinero(p) + ' <span class="evento-doble">(' + dinero(p * 2) + ")</span>";
+  return dinero(p);
 }
 function cargarCatalogo(){
   /* La lista ya muestra las tarifas reales del hotel mientras responde el servidor */
@@ -1326,7 +1325,7 @@ function pintarDestinos(){
       '" data-destino="' + esc(t.destino) + '" aria-pressed="' + elegido + '">' +
       '<span><span class="nombre">' + esc(t.destino) + "</span>" +
       (t.zona ? '<span class="zona">' + esc(t.zona) + "</span>" : "") +
-      (esDestinoEvento(t) ? '<span class="badge-evento">Evento: precio doble</span>' : "") + "</span>" +
+      "" + "</span>" +
       '<span class="precios">' +
       "<span><small>Sedán</small><b>" + precioDobleTexto(t, "Sedán") + "</b></span>" +
       "<span><small>SUV</small><b>" + precioDobleTexto(t, "SUV") + "</b></span>" +
@@ -1427,8 +1426,7 @@ function pintarResumenChofer(){
     else {
       var p = precioDe(estado.destino, v);
       el.textContent = p == null ? "" :
-        (estado.esEvento && esDestinoEvento(estado.destino)
-          ? dinero(p) + " (" + dinero(p * 2) + ")" : dinero(p));
+        dinero(estado.esEvento && esDestinoEvento(estado.destino) ? p * 2 : p);
     }
   });
   var precio = precioActual();
@@ -1444,9 +1442,7 @@ function pintarResumenChofer(){
     $("res-precio").textContent = precio != null ? dinero(precio) : "—";
     $("res-precio-nota").textContent = esHora
       ? dinero(POR_HORA[estado.vehiculo]) + " por hora × " + estado.horas + " horas. Máximo 10 horas por servicio."
-      : (estado.esEvento && esDestinoEvento(estado.destino)
-          ? "Tarifa de evento: el doble de " + dinero(precioDe(estado.destino, estado.vehiculo)) + ". Sin cargos ocultos."
-          : "Tarifa real del hotel, sin cargos ocultos. Sujeto a disponibilidad del rol de choferes.");
+      : "Tarifa real del hotel, sin cargos ocultos. Sujeto a disponibilidad del rol de choferes.";
     btn.textContent = esHora ? "Reservar servicio por hora" : "Confirmar traslado";
     btn.disabled = esHora
       ? !($("hora-dia").value && $("hora-inicio").value)
@@ -1675,9 +1671,9 @@ function pintarEventos(){
       var tarifa = tarifaDeEvento(ev);
       var precioHtml = tarifa
         ? '<div class="precio-evento">Traslado desde el hotel<br>' +
-          "Sedán <b>" + dinero(precioDe(tarifa,"Sedán")) + ' <span class="doble">(' + dinero(precioDe(tarifa,"Sedán")*2) + ")</span></b> · " +
-          "SUV <b>" + dinero(precioDe(tarifa,"SUV")) + ' <span class="doble">(' + dinero(precioDe(tarifa,"SUV")*2) + ")</span></b><br>" +
-          '<span style="font-size:.86rem">Normal (en evento: precio doble). Tarjeta, transferencia, efectivo o cargo a habitación.</span></div>'
+          "Sedán <b>" + dinero(precioDe(tarifa,"Sedán")*2) + "</b> · " +
+          "SUV <b>" + dinero(precioDe(tarifa,"SUV")*2) + "</b><br>" +
+          '<span style="font-size:.86rem">Tarjeta, transferencia, efectivo o cargo a habitación.</span></div>'
         : '<div class="precio-evento">Traslado desde el hotel<br><b>Por cotizar</b><br>' +
           '<span style="font-size:.86rem">Este lugar no está en la lista de tarifas: le cotizamos el traslado a su teléfono.</span></div>';
       return '<article class="vidrio evento">' +
@@ -1712,9 +1708,8 @@ $("eventos-contenido").addEventListener("click", function(e){
     estado.destino = tarifa;
     estado.esEvento = true;
     $("buscar-destino").value = "";
-    toast("Evento listo: " + (ev.venue || ev.name) + " con precio doble, p. ej. " +
-      dinero(precioDe(tarifa,"Sedán")) + " (" + dinero(precioDe(tarifa,"Sedán")*2) +
-      ") en Sedán. Elija la hora, revise su teléfono y método de pago, y confirme.");
+    toast("Evento listo: " + (ev.venue || ev.name) +
+      ". Elija la hora, revise su teléfono y método de pago, y confirme.");
   } else {
     estado.cotizar = true;
     estado.destino = null;
@@ -2193,7 +2188,7 @@ var LEGAL = {
       "<h4>Qué ofrece esta web</h4>" +
       "<p>Reservar traslados con los choferes del rol del hotel —a un destino, por hora o a eventos—, solicitar hospedaje en Camino Real Polanco, ver su historial y volver a reservar. No es una tienda: en esta web no se realizan pagos.</p>" +
       "<h4>Precios de traslado</h4>" +
-      "<p>El precio que se muestra antes de confirmar es el precio final del traslado, con las tarifas reales del hotel y sin cargos ocultos. Usted paga según el método que elija al reservar: tarjeta, transferencia, efectivo o cargo a habitación (este último requiere su número de habitación). El servicio por hora cuesta $550 por hora en Sedán y $850 en SUV, mínimo 2 horas y máximo 10 horas por servicio; puede reservarlo para el mismo día eligiendo día y hora de inicio. En día de evento el traslado cuesta el doble de la tarifa normal y se muestra así: $300 ($600). Si su destino no aparece en la lista, use la opción Cotizar: le confirmamos el precio a su teléfono antes del servicio.</p>" +
+      "<p>El precio que se muestra antes de confirmar es el precio final del traslado, con las tarifas reales del hotel y sin cargos ocultos. Usted paga según el método que elija al reservar: tarjeta, transferencia, efectivo o cargo a habitación (este último requiere su número de habitación). El servicio por hora cuesta $550 por hora en Sedán y $850 en SUV, mínimo 2 horas y máximo 10 horas por servicio; puede reservarlo para el mismo día eligiendo día y hora de inicio. Si su destino no aparece en la lista, use la opción Cotizar: le confirmamos el precio a su teléfono antes del servicio.</p>" +
       "<h4>Hospedaje</h4>" +
       "<p>El hospedaje se solicita desde esta web y queda sujeto a confirmación del hotel. El precio de la estancia lo confirma el hotel; por eso aquí se muestra como «Precio por confirmar por el hotel» y nunca se le cobra un monto distinto sin su acuerdo.</p>" +
       "<h4>Disponibilidad</h4>" +
