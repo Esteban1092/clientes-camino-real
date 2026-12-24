@@ -444,16 +444,12 @@ footer.pie button{background:none;border:0;color:var(--laton-claro);font-size:.8
   <main id="vista-acceso">
     <section class="hero">
       <div class="linea"></div>
-      <h2>Su traslado y su estancia, <em>en un solo lugar.</em></h2>
+      <h2>Su traslado, <em>en un solo lugar.</em></h2>
       <p>Reserve chofer desde el hotel con las tarifas reales del hotel, servicio por hora o traslado a eventos, y vuelva a reservar en un toque desde su historial.</p>
       <ul>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M3 16l1.6-5.2A2 2 0 0 1 6.5 9.4h11a2 2 0 0 1 1.9 1.4L21 16"/><path d="M3 16h18v3h-2.2"/><path d="M3 19h2.2"/><circle cx="7.2" cy="19" r="1.7"/><circle cx="16.8" cy="19" r="1.7"/></svg>
           <span><strong>Chofer del rol del hotel.</strong> Tarifas reales del hotel en Sedán y SUV, servicio por hora (máximo 10 horas) y precio final antes de confirmar, sin cargos ocultos. Si su destino no está en la lista, pida cotización.</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/></svg>
-          <span><strong>Hospedaje en Camino Real Polanco.</strong> Solicite fechas y huéspedes; el hotel confirma disponibilidad y precio.</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
@@ -537,7 +533,7 @@ footer.pie button{background:none;border:0;color:var(--laton-claro);font-size:.8
     <nav class="nav-secciones" id="nav-secciones" aria-label="Secciones">
       <button type="button" data-seccion="chofer" class="activa">Reservar chofer</button>
       <button type="button" data-seccion="eventos">Eventos</button>
-      <button type="button" data-seccion="hospedaje">Hospedaje</button>
+      
       <button type="button" data-seccion="historial">Historial</button>
       <button type="button" data-seccion="cuenta">Mi cuenta</button>
     </nav>
@@ -689,75 +685,7 @@ footer.pie button{background:none;border:0;color:var(--laton-claro);font-size:.8
       <p class="eventos-cuenta" id="eventos-cuenta"></p>
     </section>
 
-    <!-- HOSPEDAJE -->
-    <section class="seccion" id="seccion-hospedaje">
-      <div class="rejilla">
-        <div class="vidrio panel-tarjeta">
-          <h3>Hospedaje en Camino Real Polanco</h3>
-          <p class="sub">Solicite su estancia y el hotel le confirma disponibilidad y precio. No se cobra nada en esta web.</p>
-          <div class="aviso-form" id="aviso-hospedaje" role="alert"></div>
-          <div class="aviso-hotel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#e3c98f" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="#e3c98f"/></svg>
-            <span><strong>Precio por confirmar por el hotel.</strong> Su solicitud queda pendiente de confirmación del hotel; ahí le informan el precio final de la estancia.</span>
-          </div>
-          <div class="dos-col">
-            <div class="campo">
-              <label for="hosp-llegada">Llegada</label>
-              <input class="entrada" id="hosp-llegada" type="date">
-            </div>
-            <div class="campo">
-              <label for="hosp-salida">Salida</label>
-              <input class="entrada" id="hosp-salida" type="date">
-            </div>
-          </div>
-          <div class="dos-col">
-            <div class="campo">
-              <label>Huéspedes</label>
-              <div class="stepper">
-                <button type="button" id="huesp-menos" aria-label="Quitar un huésped">−</button>
-                <output id="huesp-num" aria-live="polite">2</output>
-                <button type="button" id="huesp-mas" aria-label="Agregar un huésped">+</button>
-              </div>
-            </div>
-            <div class="campo">
-              <label for="hosp-tipo">Tipo de habitación <span style="text-transform:none;letter-spacing:0;color:var(--marfil-50)">(opcional)</span></label>
-              <input class="entrada" id="hosp-tipo" type="text" placeholder="Ej. cama king, vista alta…" autocomplete="off">
-            </div>
-          </div>
-          <div class="campo">
-            <label for="hosp-telefono">Su teléfono</label>
-            <input class="entrada" id="hosp-telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678">
-            <p class="ayuda">El hotel lo usa para confirmar su estancia.</p>
-          </div>
-          <div class="campo">
-            <label>Método de pago</label>
-            <div class="pildoras" id="pildoras-pago-hosp">
-              <button type="button" data-pago-hosp="Tarjeta" class="elegida">Tarjeta</button>
-              <button type="button" data-pago-hosp="Transferencia">Transferencia</button>
-              <button type="button" data-pago-hosp="Efectivo">Efectivo</button>
-              <button type="button" data-pago-hosp="Cargo a habitación">Cargo a habitación</button>
-            </div>
-          </div>
-        </div>
-        <aside class="vidrio panel-tarjeta resumen" aria-label="Resumen del hospedaje">
-          <h3>Resumen</h3>
-          <div class="fila"><span>Hotel</span><b>Camino Real Polanco</b></div>
-          <div class="fila"><span>Llegada</span><b id="resh-llegada">Elija fecha</b></div>
-          <div class="fila"><span>Salida</span><b id="resh-salida">Elija fecha</b></div>
-          <div class="fila"><span>Noches</span><b id="resh-noches">—</b></div>
-          <div class="fila"><span>Huéspedes</span><b id="resh-huespedes">2</b></div>
-          <div class="fila"><span>Teléfono</span><b id="resh-telefono">—</b></div>
-          <div class="fila"><span>Método de pago</span><b id="resh-pago">Tarjeta</b></div>
-          <div class="precio-final">
-            <small>Precio</small>
-            <div class="monto" style="font-size:1.45rem;line-height:1.3">Precio por confirmar<br>por el hotel</div>
-            <p class="nota">La reserva queda sujeta a confirmación del hotel. Puede cancelarla desde su historial.</p>
-          </div>
-          <button class="btn btn-oro btn-ancho" type="button" id="btn-confirmar-hospedaje">Solicitar hospedaje</button>
-        </aside>
-      </div>
-    </section>
-
+    <section class="seccion" id="seccion-hospedaje" hidden aria-hidden="true"><div id="aviso-hospedaje"></div><input id="hosp-llegada" type="date"><input id="hosp-salida" type="date"><button id="huesp-menos" type="button"></button><output id="huesp-num">2</output><button id="huesp-mas" type="button"></button><input id="hosp-tipo"><input id="hosp-telefono"><div id="pildoras-pago-hosp"></div><b id="resh-llegada"></b><b id="resh-salida"></b><b id="resh-noches"></b><b id="resh-huespedes"></b><b id="resh-telefono"></b><b id="resh-pago"></b><button id="btn-confirmar-hospedaje" type="button"></button></section>
     <!-- HISTORIAL -->
     <section class="seccion" id="seccion-historial">
       <div class="aviso-form" id="aviso-historial" role="alert"></div>
