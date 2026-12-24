@@ -451,12 +451,22 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
 @media (prefers-reduced-motion:reduce){nav a,nav button{transition:none}}
 </style>
 <style id="camino-real-nav-abajo">
-/* Navegacion inferior flotante estilo iPhone */
-body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+/* Navegacion inferior flotante estilo iPhone: pildoras deslizables con el dedo, sin encimarse */
+body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 #nav-secciones{position:fixed;left:50%;transform:translateX(-50%);top:auto;
  bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;
- width:min(640px,calc(100% - 20px));margin:0;padding:6px;gap:4px;overflow:visible}
-#nav-secciones button{flex:1 1 0;min-width:0;padding:11px 4px;font-size:.82rem;line-height:1.15;white-space:normal;text-align:center}
+ width:min(640px,calc(100% - 20px));margin:0;padding:6px;gap:6px;
+ display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+ scroll-snap-type:x proximity;scroll-padding-inline:6px;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+ touch-action:pan-x;scrollbar-width:none;cursor:grab;
+ background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06) 45%,rgba(198,161,91,.10)),rgba(7,38,30,.78)}
+#nav-secciones::-webkit-scrollbar{display:none;width:0;height:0}
+#nav-secciones:active{cursor:grabbing}
+#nav-secciones button{flex:0 0 auto;scroll-snap-align:center;min-width:max-content;
+ padding:12px 18px;font-size:.92rem;line-height:1;white-space:nowrap;text-align:center}
+.eventos-mas{margin-bottom:28px}
+footer.pie{padding-bottom:8px}
 #toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #cookies{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 #avisos-cuenta #push-avisos{position:static!important}
@@ -1242,8 +1252,9 @@ function irASeccion(nombre){
   });
   if (nombre === "historial") cargarHistorial();
   if (nombre === "eventos") cargarEventos();
-  var activa = document.querySelector("#nav-secciones button.activa");
-  if (activa) activa.scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+  var navSec = $("nav-secciones");
+  var activa = navSec.querySelector("button.activa");
+  if (activa) navSec.scrollTo({left: activa.offsetLeft - (navSec.clientWidth - activa.offsetWidth) / 2, behavior:"smooth"});
 }
 $("nav-secciones").addEventListener("click", function(e){
   var b = e.target.closest("button[data-seccion]");
