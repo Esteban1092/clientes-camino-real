@@ -286,7 +286,7 @@ input[type="time"].entrada{color-scheme:dark}
 .precio-final .nota{color:var(--marfil-50);font-size:.88rem;margin-top:9px;line-height:1.55}
 .resumen .btn{margin-top:18px}
 
-/* hospedaje */
+/* servicio por hora */
 .stepper{display:inline-flex;align-items:center;gap:4px;background:rgba(4,26,20,.5);border:1px solid var(--vidrio-borde);
   border-radius:999px;padding:5px}
 .stepper button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(244,239,226,.1);color:var(--marfil);
@@ -294,9 +294,6 @@ input[type="time"].entrada{color-scheme:dark}
 .stepper button:hover:not([disabled]){background:rgba(198,161,91,.35)}
 .stepper button[disabled]{opacity:.35;cursor:not-allowed}
 .stepper output{min-width:44px;text-align:center;font-size:1.15rem;font-weight:650}
-.aviso-hotel{display:flex;gap:13px;background:rgba(198,161,91,.13);border:1px solid rgba(198,161,91,.45);
-  border-radius:17px;padding:16px 18px;line-height:1.6;font-size:.95rem;color:#f0e2c4;margin-bottom:20px}
-.aviso-hotel svg{width:22px;height:22px;flex:none;margin-top:2px}
 
 /* historial */
 .grupo-historial{margin-bottom:30px}
@@ -432,6 +429,27 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 #push-avisos{-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a,nav button,header a,header button{transition:none}}
 </style>
+<style id="camino-real-nav-iphone">
+/* Barra glass estilo iPhone: flotante, liquid glass, sin azul */
+nav,header.top,header.topbar,header.barra-superior,.nav-secciones,.tabs{
+ -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+ background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.07) 45%,rgba(198,161,91,.10));
+ border:1px solid rgba(255,255,255,.28);
+ box-shadow:0 12px 32px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08);
+ border-radius:26px}
+nav,.nav-secciones,.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:60;
+ padding:6px;gap:4px;scroll-padding:6px}
+header.top,header.barra-superior{border-radius:26px}
+header.topbar{top:calc(env(safe-area-inset-top,0px) + 10px);margin-inline:10px;border-radius:26px}
+nav a,nav button,.nav-secciones button,.tabs button{border-radius:999px;border-color:transparent;
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s ease,color .22s ease,box-shadow .22s ease}
+nav a:hover,nav button:hover,.nav-secciones button:hover,.tabs button:hover{background:rgba(255,255,255,.16)}
+nav a:active,nav button:active,.nav-secciones button:active,.tabs button:active{transform:scale(.94)}
+nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.tabs button.activa,.tabs button.activo{
+ background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(198,161,91,.45));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px rgba(0,0,0,.16)}
+@media (prefers-reduced-motion:reduce){nav a,nav button{transition:none}}
+</style>
 </head>
 <body>
 <div class="orbes" aria-hidden="true"><div class="orbe a"></div><div class="orbe b"></div><div class="orbe c"></div></div>
@@ -460,16 +478,12 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
   <main id="vista-acceso">
     <section class="hero">
       <div class="linea"></div>
-      <h2>Su traslado y su estancia, <em>en un solo lugar.</em></h2>
+      <h2>Su chofer, <em>en un solo lugar.</em></h2>
       <p>Reserve chofer desde el hotel con las tarifas reales del hotel, servicio por hora o traslado a eventos, y vuelva a reservar en un toque desde su historial.</p>
       <ul>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M3 16l1.6-5.2A2 2 0 0 1 6.5 9.4h11a2 2 0 0 1 1.9 1.4L21 16"/><path d="M3 16h18v3h-2.2"/><path d="M3 19h2.2"/><circle cx="7.2" cy="19" r="1.7"/><circle cx="16.8" cy="19" r="1.7"/></svg>
           <span><strong>Chofer del rol del hotel.</strong> Tarifas reales del hotel en Sedán y SUV, servicio por hora (máximo 10 horas) y precio final antes de confirmar, sin cargos ocultos. Si su destino no está en la lista, pida cotización.</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/></svg>
-          <span><strong>Hospedaje en Camino Real Polanco.</strong> Solicite fechas y huéspedes; el hotel confirma disponibilidad y precio.</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
@@ -553,7 +567,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
     <nav class="nav-secciones" id="nav-secciones" aria-label="Secciones">
       <button type="button" data-seccion="chofer" class="activa">Reservar chofer</button>
       <button type="button" data-seccion="eventos">Eventos</button>
-      <button type="button" data-seccion="hospedaje">Hospedaje</button>
       <button type="button" data-seccion="historial">Historial</button>
       <button type="button" data-seccion="cuenta">Mi cuenta</button>
     </nav>
@@ -705,75 +718,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
       <p class="eventos-cuenta" id="eventos-cuenta"></p>
     </section>
 
-    <!-- HOSPEDAJE -->
-    <section class="seccion" id="seccion-hospedaje">
-      <div class="rejilla">
-        <div class="vidrio panel-tarjeta">
-          <h3>Hospedaje en Camino Real Polanco</h3>
-          <p class="sub">Solicite su estancia y el hotel le confirma disponibilidad y precio. No se cobra nada en esta web.</p>
-          <div class="aviso-form" id="aviso-hospedaje" role="alert"></div>
-          <div class="aviso-hotel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#e3c98f" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="#e3c98f"/></svg>
-            <span><strong>Precio por confirmar por el hotel.</strong> Su solicitud queda pendiente de confirmación del hotel; ahí le informan el precio final de la estancia.</span>
-          </div>
-          <div class="dos-col">
-            <div class="campo">
-              <label for="hosp-llegada">Llegada</label>
-              <input class="entrada" id="hosp-llegada" type="date">
-            </div>
-            <div class="campo">
-              <label for="hosp-salida">Salida</label>
-              <input class="entrada" id="hosp-salida" type="date">
-            </div>
-          </div>
-          <div class="dos-col">
-            <div class="campo">
-              <label>Huéspedes</label>
-              <div class="stepper">
-                <button type="button" id="huesp-menos" aria-label="Quitar un huésped">−</button>
-                <output id="huesp-num" aria-live="polite">2</output>
-                <button type="button" id="huesp-mas" aria-label="Agregar un huésped">+</button>
-              </div>
-            </div>
-            <div class="campo">
-              <label for="hosp-tipo">Tipo de habitación <span style="text-transform:none;letter-spacing:0;color:var(--marfil-50)">(opcional)</span></label>
-              <input class="entrada" id="hosp-tipo" type="text" placeholder="Ej. cama king, vista alta…" autocomplete="off">
-            </div>
-          </div>
-          <div class="campo">
-            <label for="hosp-telefono">Su teléfono</label>
-            <input class="entrada" id="hosp-telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678">
-            <p class="ayuda">El hotel lo usa para confirmar su estancia.</p>
-          </div>
-          <div class="campo">
-            <label>Método de pago</label>
-            <div class="pildoras" id="pildoras-pago-hosp">
-              <button type="button" data-pago-hosp="Tarjeta" class="elegida">Tarjeta</button>
-              <button type="button" data-pago-hosp="Transferencia">Transferencia</button>
-              <button type="button" data-pago-hosp="Efectivo">Efectivo</button>
-              <button type="button" data-pago-hosp="Cargo a habitación">Cargo a habitación</button>
-            </div>
-          </div>
-        </div>
-        <aside class="vidrio panel-tarjeta resumen" aria-label="Resumen del hospedaje">
-          <h3>Resumen</h3>
-          <div class="fila"><span>Hotel</span><b>Camino Real Polanco</b></div>
-          <div class="fila"><span>Llegada</span><b id="resh-llegada">Elija fecha</b></div>
-          <div class="fila"><span>Salida</span><b id="resh-salida">Elija fecha</b></div>
-          <div class="fila"><span>Noches</span><b id="resh-noches">—</b></div>
-          <div class="fila"><span>Huéspedes</span><b id="resh-huespedes">2</b></div>
-          <div class="fila"><span>Teléfono</span><b id="resh-telefono">—</b></div>
-          <div class="fila"><span>Método de pago</span><b id="resh-pago">Tarjeta</b></div>
-          <div class="precio-final">
-            <small>Precio</small>
-            <div class="monto" style="font-size:1.45rem;line-height:1.3">Precio por confirmar<br>por el hotel</div>
-            <p class="nota">La reserva queda sujeta a confirmación del hotel. Puede cancelarla desde su historial.</p>
-          </div>
-          <button class="btn btn-oro btn-ancho" type="button" id="btn-confirmar-hospedaje">Solicitar hospedaje</button>
-        </aside>
-      </div>
-    </section>
-
     <!-- HISTORIAL -->
     <section class="seccion" id="seccion-historial">
       <div class="aviso-form" id="aviso-historial" role="alert"></div>
@@ -919,8 +863,6 @@ var estado = {
   horas: 2,                // servicio por hora: mínimo 2, máximo 10
   vehiculo: "Sedán",
   pago: "Tarjeta",
-  pagoHosp: "Tarjeta",
-  huespedes: 2,
   eventos: null,
   eventosVisibles: 12,
   historial: null
@@ -961,7 +903,7 @@ function dinero(n){
   if (n == null || n === "" || isNaN(Number(n))) return "—";
   return "$" + Number(n).toLocaleString("es-MX",{minimumFractionDigits:0,maximumFractionDigits:2}) + " MXN";
 }
-/* "Hospedaje"/"habitacion" en el sistema = cargo a habitación */
+/* Cargo a habitación (se acepta también el valor antiguo del sistema) */
 function pagoTexto(v){
   var p = String(v == null ? "" : v).trim().toLowerCase();
   if (p === "tarjeta") return "Tarjeta";
@@ -1140,11 +1082,9 @@ function entrarAlPanel(cliente){
   $("vista-panel").classList.add("visible");
   if (cliente.telefono) {
     $("chofer-telefono").value = telefonoBonito(cliente.telefono);
-    $("hosp-telefono").value = telefonoBonito(cliente.telefono);
   }
   pintarCuenta();
   pintarResumenChofer();
-  pintarResumenHospedaje();
   if (!estado.catalogo) cargarCatalogo();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -1723,95 +1663,6 @@ $("eventos-contenido").addEventListener("click", function(e){
   window.scrollTo({top:0, behavior:"smooth"});
 });
 
-/* ---------- hospedaje ---------- */
-function pintarResumenHospedaje(){
-  var llegada = $("hosp-llegada").value, salida = $("hosp-salida").value;
-  $("resh-llegada").textContent = llegada ? fechaCorta(llegada) : "Elija fecha";
-  $("resh-salida").textContent = salida ? fechaCorta(salida) : "Elija fecha";
-  $("resh-huespedes").textContent = estado.huespedes;
-  var telH = $("hosp-telefono").value.trim();
-  $("resh-telefono").textContent = telH ? telefonoBonito(telH) : "—";
-  $("resh-pago").textContent = pagoTexto(estado.pagoHosp);
-  $("huesp-num").textContent = estado.huespedes;
-  $("huesp-menos").disabled = estado.huespedes <= 1;
-  $("huesp-mas").disabled = estado.huespedes >= 10;
-  if (llegada && salida) {
-    var noches = Math.round((new Date(salida) - new Date(llegada)) / 86400000);
-    $("resh-noches").textContent = noches > 0 ? noches + (noches === 1 ? " noche" : " noches") : "Revise las fechas";
-  } else $("resh-noches").textContent = "—";
-}
-$("hosp-llegada").addEventListener("change", function(){
-  var l = $("hosp-llegada").value;
-  if (l) {
-    var sig = new Date(l + "T12:00:00"); sig.setDate(sig.getDate() + 1);
-    $("hosp-salida").min = sig.toISOString().slice(0,10);
-    if (!$("hosp-salida").value || $("hosp-salida").value <= l)
-      $("hosp-salida").value = sig.toISOString().slice(0,10);
-  }
-  pintarResumenHospedaje();
-});
-$("hosp-salida").addEventListener("change", pintarResumenHospedaje);
-$("huesp-menos").addEventListener("click", function(){ estado.huespedes = Math.max(1, estado.huespedes - 1); pintarResumenHospedaje(); });
-$("huesp-mas").addEventListener("click", function(){ estado.huespedes = Math.min(10, estado.huespedes + 1); pintarResumenHospedaje(); });
-$("hosp-telefono").addEventListener("input", pintarResumenHospedaje);
-$("pildoras-pago-hosp").addEventListener("click", function(e){
-  var b = e.target.closest("button[data-pago-hosp]"); if (!b) return;
-  estado.pagoHosp = b.dataset.pagoHosp;
-  document.querySelectorAll("#pildoras-pago-hosp button").forEach(function(x){
-    x.classList.toggle("elegida", x === b);
-  });
-  pintarResumenHospedaje();
-});
-
-$("btn-confirmar-hospedaje").addEventListener("click", function(){
-  aviso("aviso-hospedaje", null);
-  var llegada = $("hosp-llegada").value, salida = $("hosp-salida").value;
-  if (!llegada || !salida) { aviso("aviso-hospedaje", "Elija su fecha de llegada y de salida."); return; }
-  if (salida <= llegada) { aviso("aviso-hospedaje", "La salida debe ser después de la llegada."); return; }
-  var telefonoH = $("hosp-telefono").value.trim();
-  if (!telefonoValido(telefonoH)) {
-    aviso("aviso-hospedaje", "Escriba su teléfono de 10 dígitos: el hotel lo necesita para confirmar su estancia.");
-    $("hosp-telefono").focus(); return;
-  }
-  var datos = {
-    hotel: "camino-real-polanco", llegada: llegada, salida: salida,
-    huespedes: estado.huespedes,
-    telefono: telefonoLimpio(telefonoH),
-    forma_pago: estado.pagoHosp, metodo_pago: estado.pagoHosp
-  };
-  var tipo = $("hosp-tipo").value.trim();
-  if (tipo) datos.habitacion_tipo = tipo;
-  var btn = $("btn-confirmar-hospedaje");
-  cargando(btn, true, "Enviando solicitud…");
-  api("cliente_reservar_hospedaje", datos).then(function(res){
-    cargando(btn, false);
-    exigirOk(res, "No pudimos registrar su solicitud de hospedaje.");
-    var r = res.reserva || {};
-    estado.historial = null;
-    abrirModal("Solicitud enviada",
-      selloExito() +
-      '<p class="centrado">Su hospedaje quedó solicitado' +
-      (r.folio ? ' con el folio <strong style="color:var(--marfil)">' + esc(r.folio) + "</strong>" : "") +
-      ". El hotel confirma disponibilidad y precio.</p>" +
-      '<div style="margin-top:18px">' +
-      filaDato("Hotel", r.hotel_nombre || "Camino Real Polanco") +
-      filaDato("Llegada", fechaCorta(r.llegada || llegada)) +
-      filaDato("Salida", fechaCorta(r.salida || salida)) +
-      filaDato("Huéspedes", r.huespedes != null ? r.huespedes : estado.huespedes) +
-      (r.tipo || tipo ? filaDato("Tipo de habitación", r.tipo || tipo) : "") +
-      filaDato("Teléfono", telefonoBonito(r.telefono || datos.telefono)) +
-      filaDato("Método de pago", pagoTexto(r.forma_pago || datos.forma_pago)) +
-      filaDato("Precio", r.precio_estado || "Precio por confirmar por el hotel") +
-      filaDato("Estado", r.estado || "Pendiente de confirmación del hotel") +
-      "</div>",
-      [{texto:"Ver mi historial", clase:"btn-oro", accion:function(){ cerrarModal(); irASeccion("historial"); }},
-       {texto:"Listo", clase:"btn-vidrio", accion:cerrarModal}]);
-  }).catch(function(err){
-    cargando(btn, false);
-    aviso("aviso-hospedaje", err.message);
-  });
-});
-
 /* ---------- historial ---------- */
 function claseChip(estadoTexto){
   var e = String(estadoTexto || "").toLowerCase();
@@ -1835,7 +1686,7 @@ function cargarHistorial(forzar){
     '<div class="estado-vacio vidrio" style="border-radius:26px">Cargando su historial…</div>';
   api("cliente_historial", {}).then(function(res){
     exigirOk(res, "No pudimos cargar su historial.");
-    estado.historial = {chofer: res.chofer || [], hospedaje: res.hospedaje || []};
+    estado.historial = {chofer: res.chofer || []};
     pintarHistorial();
   }).catch(function(err){
     $("historial-contenido").innerHTML =
@@ -1846,7 +1697,7 @@ function cargarHistorial(forzar){
   });
 }
 function pintarHistorial(){
-  var h = estado.historial || {chofer:[], hospedaje:[]};
+  var h = estado.historial || {chofer:[]};
   var html = "";
   html += '<div class="grupo-historial"><h4>Traslados con chofer</h4>';
   if (!h.chofer.length) {
@@ -1871,32 +1722,6 @@ function pintarHistorial(){
         '<div class="acciones">' +
         '<button class="btn btn-oro btn-chico" type="button" data-repetir-chofer="' + i + '">Volver a reservar</button>' +
         (esCancelable(s.estado) ? '<button class="btn btn-peligro btn-chico" type="button" data-cancelar-chofer="' + i + '">Cancelar</button>' : "") +
-        "</div></article>";
-    }).join("") + "</div>";
-  }
-  html += "</div>";
-  html += '<div class="grupo-historial"><h4>Hospedaje</h4>';
-  if (!h.hospedaje.length) {
-    html += '<div class="estado-vacio vidrio" style="border-radius:26px">Aún no tiene solicitudes de hospedaje. Cuando solicite una, aparecerá aquí con su estado.</div>';
-  } else {
-    html += '<div class="tarjetas-historial">' + h.hospedaje.map(function(r, i){
-      return '<article class="vidrio reserva">' +
-        '<div class="cab"><div><div class="titulo">' + esc(r.hotel_nombre || "Camino Real Polanco") + '</div>' +
-        '<div class="folio">Folio ' + esc(r.folio || r.id || "—") + "</div></div>" +
-        '<span class="chip ' + claseChip(r.estado) + '">' + esc(r.estado || "Pendiente") + "</span></div>" +
-        "<dl>" +
-        "<dt>Llegada</dt><dd>" + esc(fechaCorta(r.llegada)) + "</dd>" +
-        "<dt>Salida</dt><dd>" + esc(fechaCorta(r.salida)) + "</dd>" +
-        "<dt>Huéspedes</dt><dd>" + esc(r.huespedes != null ? r.huespedes : "—") + "</dd>" +
-        (r.tipo ? "<dt>Tipo</dt><dd>" + esc(r.tipo) + "</dd>" : "") +
-        "<dt>Teléfono</dt><dd>" + esc(r.telefono ? telefonoBonito(r.telefono)
-          : (estado.cliente && estado.cliente.telefono ? telefonoBonito(estado.cliente.telefono) : "—")) + "</dd>" +
-        "<dt>Método de pago</dt><dd>" + esc(pagoTexto(r.forma_pago || r.metodo_pago)) + "</dd>" +
-        "<dt>Precio</dt><dd>Por confirmar por el hotel</dd>" +
-        "</dl>" +
-        '<div class="acciones">' +
-        '<button class="btn btn-oro btn-chico" type="button" data-repetir-hospedaje="' + i + '">Volver a reservar</button>' +
-        (esCancelable(r.estado) ? '<button class="btn btn-peligro btn-chico" type="button" data-cancelar-hospedaje="' + i + '">Cancelar</button>' : "") +
         "</div></article>";
     }).join("") + "</div>";
   }
@@ -1940,31 +1765,9 @@ $("historial-contenido").addEventListener("click", function(e){
     irASeccion("chofer");
     toast("Listo: revise servicio, vehículo, teléfono y método de pago. Solo confirme.");
   }
-  if ((b = e.target.closest("[data-repetir-hospedaje]"))) {
-    var r = h.hospedaje[+b.dataset.repetirHospedaje]; if (!r) return;
-    estado.huespedes = Math.min(10, Math.max(1, parseInt(r.huespedes, 10) || 2));
-    $("hosp-tipo").value = r.tipo || "";
-    var hoy = new Date().toISOString().slice(0,10);
-    $("hosp-llegada").value = r.llegada && String(r.llegada).slice(0,10) >= hoy ? String(r.llegada).slice(0,10) : "";
-    $("hosp-salida").value = r.salida && String(r.salida).slice(0,10) > hoy ? String(r.salida).slice(0,10) : "";
-    if (r.forma_pago || r.metodo_pago) {
-      estado.pagoHosp = pagoTexto(r.forma_pago || r.metodo_pago);
-      document.querySelectorAll("#pildoras-pago-hosp button").forEach(function(x){
-        x.classList.toggle("elegida", x.dataset.pagoHosp === estado.pagoHosp);
-      });
-    }
-    pintarResumenHospedaje();
-    irASeccion("hospedaje");
-    toast("Listo: prellenamos huéspedes y tipo de habitación. Elija sus fechas y confirme.");
-  }
   if ((b = e.target.closest("[data-cancelar-chofer]"))) {
     var sc = h.chofer[+b.dataset.cancelarChofer]; if (!sc) return;
     confirmarCancelar("chofer", sc.folio, "el traslado a " + (sc.destino || "su destino"));
-  }
-  if ((b = e.target.closest("[data-cancelar-hospedaje]"))) {
-    var rh = h.hospedaje[+b.dataset.cancelarHospedaje]; if (!rh) return;
-    confirmarCancelar("hospedaje", rh.id != null ? rh.id : rh.folio,
-      "el hospedaje del " + fechaCorta(rh.llegada) + " al " + fechaCorta(rh.salida));
   }
 });
 function confirmarCancelar(tipo, id, descripcion){
@@ -2032,8 +1835,7 @@ $("btn-guardar-telefono").addEventListener("click", function(){
   actualizarCuenta({telefono: limpio}, this, "Teléfono actualizado.").then(function(){
     if (estado.cliente && !estado.cliente.telefono) estado.cliente.telefono = limpio;
     $("chofer-telefono").value = telefonoBonito(limpio);
-    $("hosp-telefono").value = telefonoBonito(limpio);
-    pintarCuenta(); pintarResumenChofer(); pintarResumenHospedaje();
+    pintarCuenta(); pintarResumenChofer();
   }).catch(function(){});
 });
 $("btn-guardar-correo").addEventListener("click", function(){
@@ -2162,11 +1964,11 @@ var LEGAL = {
     cuerpo:
       "<p>Este aviso explica, en lenguaje claro, qué datos pedimos en Clientes · Camino Real Polanco, para qué los usamos y cómo puede controlarlos.</p>" +
       "<h4>Qué datos pedimos y para qué</h4><ul>" +
-      "<li><strong>Nombre:</strong> para identificarle en sus reservas de chofer y hospedaje.</li>" +
+      "<li><strong>Nombre:</strong> para identificarle en sus reservas de chofer.</li>" +
       "<li><strong>Correo:</strong> para iniciar sesión, verificar su cuenta y avisarle sobre sus reservas.</li>" +
       "<li><strong>Teléfono:</strong> para que el rol de choferes y el hotel puedan contactarlo por su reserva, cotizarle un destino fuera de lista y confirmarle su servicio. Se muestra en su resumen, su confirmación, su historial y Mi cuenta.</li>" +
       "<li><strong>Código de acceso de 6 dígitos:</strong> su llave para entrar. Se guarda protegido, nunca en texto visible.</li>" +
-      "<li><strong>Datos de cada reserva:</strong> destino o servicio por hora (día, hora de inicio y horas, máximo 10), vehículo, fecha y hora, número de habitación si lo indica, método de pago elegido (tarjeta, transferencia, efectivo o cargo a habitación), y en hospedaje las fechas, huéspedes y tipo de habitación si lo indica. Sirven únicamente para prestar el servicio que pidió.</li>" +
+      "<li><strong>Datos de cada reserva:</strong> destino o servicio por hora (día, hora de inicio y horas, máximo 10), vehículo, fecha y hora, número de habitación si lo indica, método de pago elegido (tarjeta, transferencia, efectivo o cargo a habitación). Sirven únicamente para prestar el servicio que pidió.</li>" +
       "<li><strong>Preferencia de novedades:</strong> solo si usted marca la casilla opcional de promociones.</li></ul>" +
       "<p>No pedimos datos bancarios ni cobramos en esta web. No vendemos sus datos ni los usamos para publicidad de terceros. Sus datos no se usan para entrenar modelos de inteligencia artificial.</p>" +
       "<h4>Cuánto tiempo se guardan</h4>" +
@@ -2175,7 +1977,7 @@ var LEGAL = {
       "<li><strong>Neon:</strong> base de datos donde se guarda su cuenta y sus reservas.</li>" +
       "<li><strong>Vercel:</strong> servidor que procesa las solicitudes de esta web.</li>" +
       "<li><strong>GitHub Pages:</strong> alojamiento de esta página.</li>" +
-      "<li><strong>El rol de choferes y el hotel:</strong> reciben solo los datos necesarios de la reserva que usted pidió (por ejemplo, su nombre, destino u hospedaje).</li></ul>" +
+      "<li><strong>El rol de choferes y el hotel:</strong> reciben solo los datos necesarios de la reserva que usted pidió (por ejemplo, su nombre y destino).</li></ul>" +
       "<h4>Cookies</h4>" +
       "<p>Usamos una sola cookie esencial de sesión para mantenerle identificado mientras usa la web. No hay cookies de rastreo ni de publicidad, y no le seguimos por otros sitios.</p>" +
       "<h4>Sus derechos</h4>" +
@@ -2186,13 +1988,11 @@ var LEGAL = {
     cuerpo:
       "<p>Al crear su cuenta y usar Clientes · Camino Real Polanco usted acepta estos términos.</p>" +
       "<h4>Qué ofrece esta web</h4>" +
-      "<p>Reservar traslados con los choferes del rol del hotel —a un destino, por hora o a eventos—, solicitar hospedaje en Camino Real Polanco, ver su historial y volver a reservar. No es una tienda: en esta web no se realizan pagos.</p>" +
+      "<p>Reservar traslados con los choferes del rol del hotel —a un destino, por hora o a eventos—, ver su historial y volver a reservar. No es una tienda: en esta web no se realizan pagos.</p>" +
       "<h4>Precios de traslado</h4>" +
       "<p>El precio que se muestra antes de confirmar es el precio final del traslado, con las tarifas reales del hotel y sin cargos ocultos. Usted paga según el método que elija al reservar: tarjeta, transferencia, efectivo o cargo a habitación (este último requiere su número de habitación). El servicio por hora cuesta $550 por hora en Sedán y $850 en SUV, mínimo 2 horas y máximo 10 horas por servicio; puede reservarlo para el mismo día eligiendo día y hora de inicio. Si su destino no aparece en la lista, use la opción Cotizar: le confirmamos el precio a su teléfono antes del servicio.</p>" +
-      "<h4>Hospedaje</h4>" +
-      "<p>El hospedaje se solicita desde esta web y queda sujeto a confirmación del hotel. El precio de la estancia lo confirma el hotel; por eso aquí se muestra como «Precio por confirmar por el hotel» y nunca se le cobra un monto distinto sin su acuerdo.</p>" +
       "<h4>Disponibilidad</h4>" +
-      "<p>Los traslados están sujetos a disponibilidad del rol de choferes y el hospedaje a disponibilidad del hotel. Si algo no puede prestarse, se le informa y la reserva puede cancelarse sin costo.</p>" +
+      "<p>Los traslados están sujetos a disponibilidad del rol de choferes. Si algo no puede prestarse, se le informa y la reserva puede cancelarse sin costo.</p>" +
       "<h4>Sin suscripción</h4>" +
       "<p>No hay suscripción, membresía ni renovación automática. Solo existen las reservas que usted confirma, una por una.</p>" +
       "<h4>Cancelaciones</h4>" +
@@ -2222,8 +2022,6 @@ otpRegistro = crearOTP($("otp-registro"), null);
 
 (function iniciar(){
   var hoy = hoyISO();
-  $("hosp-llegada").min = hoy;
-  $("hosp-salida").min = hoy;
   /* Servicio por hora: día precargado en hoy (mismo día: solo poner la hora) */
   var ahoraMx = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Mexico_City"}));
   ahoraMx.setHours(ahoraMx.getHours() + 1, 0, 0, 0);
@@ -2233,7 +2031,6 @@ otpRegistro = crearOTP($("otp-registro"), null);
   $("hora-inicio").value = p2(ahoraMx.getHours()) + ":00";
   pintarDestinos();
   pintarResumenChofer();
-  pintarResumenHospedaje();
   $("cookies").classList.add("visible");
 
   var params = new URLSearchParams(window.location.search);
