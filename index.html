@@ -105,6 +105,10 @@ input,select{font-family:inherit}
 .entrada::placeholder{color:rgba(244,239,226,.35)}
 .entrada:focus{outline:none;border-color:rgba(227,201,143,.75);background:rgba(4,26,20,.68);
   box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 0 0 4px rgba(198,161,91,.16)}
+/* Stripe: caja de tarjeta estilo entrada glass */
+.stripe-caja{background:rgba(4,26,20,.5);border:1px solid var(--vidrio-borde);border-radius:16px;
+  padding:17px;min-height:54px;box-shadow:inset 0 2px 8px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.06)}
+#stripe-error{color:#e8a09a;font-size:.88rem;margin-top:8px;min-height:1.1em;line-height:1.45}
 select.entrada{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e3c98f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
 input[type="date"].entrada,input[type="datetime-local"].entrada{color-scheme:dark}
@@ -529,7 +533,7 @@ footer.pie{padding-bottom:8px}
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="#c6a15b" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
-          <span><strong>Pague como prefiera:</strong> tarjeta, transferencia, efectivo o cargo a habitación. En esta web no se cobra nada y no hay suscripción ni renovación automática.</span>
+          <span><strong>Pague como prefiera:</strong> tarjeta, transferencia, efectivo o cargo a habitación. Sin suscripción ni renovación automática.</span>
         </li>
       </ul>
     </section>
@@ -718,7 +722,13 @@ footer.pie{padding-bottom:8px}
               <button type="button" data-pago="Efectivo">Efectivo</button>
               <button type="button" data-pago="Cargo a habitación">Cargo a habitación</button>
             </div>
-            <p class="ayuda" style="font-size:.85rem;color:var(--marfil-50);margin-top:9px;line-height:1.5">Pague con tarjeta, transferencia, efectivo o cargo a habitación. Si elige cargo a habitación, escriba su número de habitación. En esta web no se cobra nada: usted paga según el método elegido.</p>
+            <p class="ayuda" id="ayuda-pago" style="font-size:.85rem;color:var(--marfil-50);margin-top:9px;line-height:1.5">Pague con tarjeta, transferencia, efectivo o cargo a habitación. Si elige cargo a habitación, escriba su número de habitación.</p>
+            <div id="campo-tarjeta" hidden style="margin-top:14px">
+              <label for="stripe-tarjeta">Datos de su tarjeta</label>
+              <div class="stripe-caja" id="stripe-tarjeta"></div>
+              <p id="stripe-error" role="alert"></p>
+              <p class="ayuda" style="font-size:.85rem;color:var(--marfil-50);line-height:1.5">Cobro seguro procesado por Stripe al confirmar. No guardamos los datos de su tarjeta.</p>
+            </div>
           </div>
           <div class="campo">
             <label>¿Necesita factura?</label>
@@ -904,6 +914,7 @@ footer.pie{padding-bottom:8px}
 <div id="cargando"><div class="caja"><div class="anillo"></div>Un momento…</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://js.stripe.com/v3"></script>
 <script>
 "use strict";
 var API = "https://rol-choferes.vercel.app/api/";
@@ -1065,6 +1076,41 @@ function exigirOk(res, mensajeDefecto){
   if (res && res.ok) return res;
   throw new Error((res && res.estado) || mensajeDefecto || "Algo salió mal. Inténtelo de nuevo.");
 }
+
+/* ---------- Stripe: pago con tarjeta en linea ----------
+   Solo la clave publicable vive aqui. El cobro lo crea y lo verifica el
+   servidor; si el servidor aun no tiene Stripe activo, el campo de tarjeta
+   no aparece y la reserva sigue como antes. */
+var STRIPE_PK = "pk_live_51UqIUoEJUuSgZygoKzN09ZTGrB8uuS0ZViOJQmUzeCs3NJYzLyHHCryodQvnMIoNarNUH2Nq8supMZkVhmZ0imlz00sbo8OsNZ";
+var stripe = null, stripeTarjeta = null, pagoEnLineaActivo = null;
+function montarStripe(){
+  if (stripeTarjeta || typeof Stripe === "undefined") return;
+  stripe = Stripe(STRIPE_PK);
+  stripeTarjeta = stripe.elements().create("card", {
+    hidePostalCode: true,
+    style: { base: { color: "#f4efe2", fontSize: "17px",
+      "::placeholder": { color: "rgba(244,239,226,.35)" } },
+      invalid: { color: "#e8a09a" } }
+  });
+  stripeTarjeta.mount("#stripe-tarjeta");
+  stripeTarjeta.on("change", function(ev){
+    $("stripe-error").textContent = ev.error ? ev.error.message : "";
+  });
+}
+function refrescarCampoTarjeta(){
+  var campo = $("campo-tarjeta"); if (!campo) return;
+  var mostrar = estado.pago === "Tarjeta" && pagoEnLineaActivo === true && precioActual() != null;
+  campo.hidden = !mostrar;
+  if (mostrar) montarStripe();
+  var ayuda = $("ayuda-pago");
+  if (ayuda) ayuda.textContent = pagoEnLineaActivo
+    ? "Si elige tarjeta, el cobro se hace en línea de forma segura con Stripe al confirmar. También puede pagar por transferencia, efectivo o cargo a habitación (escriba su número de habitación)."
+    : "Pague con tarjeta, transferencia, efectivo o cargo a habitación. Si elige cargo a habitación, escriba su número de habitación.";
+}
+api("cliente_pago_estado", {}).then(function(r){
+  pagoEnLineaActivo = !!(r && r.configurado); refrescarCampoTarjeta();
+}).catch(function(){ pagoEnLineaActivo = false; refrescarCampoTarjeta(); });
+
 
 /* ---------- cajitas OTP ---------- */
 function crearOTP(contenedor, alCompletar){
@@ -1465,6 +1511,9 @@ function pintarResumenChofer(){
       ? !($("hora-dia").value && $("hora-inicio").value)
       : (!estado.destino || precio == null);
   }
+  refrescarCampoTarjeta();
+  if (estado.pago === "Tarjeta" && pagoEnLineaActivo === true && precio != null && !estado.cotizar)
+    btn.textContent = "Pagar " + dinero(precio) + " y confirmar";
 }
 function cambiarModo(modo){
   estado.modo = modo;
@@ -1576,8 +1625,23 @@ $("btn-confirmar-chofer").addEventListener("click", function(){
   var hab = $("chofer-habitacion").value.trim();
   if (hab) datos.habitacion = hab;
   var btn = $("btn-confirmar-chofer");
-  cargando(btn, true, estado.cotizar && !esHora ? "Solicitando cotización…" : "Reservando…");
-  api("cliente_reservar_chofer", datos).then(function(res){
+  var necesitaPago = estado.pago === "Tarjeta" && pagoEnLineaActivo === true && precio != null && !datos.por_cotizar;
+  cargando(btn, true, necesitaPago ? "Procesando pago…"
+    : (estado.cotizar && !esHora ? "Solicitando cotización…" : "Reservando…"));
+  var pasoPago = necesitaPago ? api("cliente_pago_intent", datos).then(function(r){
+    exigirOk(r, "No pudimos iniciar el pago con tarjeta.");
+    montarStripe();
+    if (!stripe || !stripeTarjeta) throw new Error("El pago con tarjeta no cargó. Recargue la página e inténtelo de nuevo.");
+    return stripe.confirmCardPayment(r.client_secret, {
+      payment_method: { card: stripeTarjeta }
+    }).then(function(res){
+      if (res.error) throw new Error(res.error.message || "Su tarjeta fue rechazada. Revise los datos o elija otro método de pago.");
+      if (!res.paymentIntent || res.paymentIntent.status !== "succeeded")
+        throw new Error("El pago no se completó. Inténtelo de nuevo o elija otro método de pago.");
+      datos.pago_intent_id = res.paymentIntent.id;
+    });
+  }) : Promise.resolve();
+  pasoPago.then(function(){ return api("cliente_reservar_chofer", datos); }).then(function(res){
     cargando(btn, false); pintarResumenChofer();
     exigirOk(res, "No pudimos completar la reserva del traslado.");
     var s = res.servicio || {};
@@ -1596,6 +1660,7 @@ $("btn-confirmar-chofer").addEventListener("click", function(){
       filaDato("Teléfono", telefonoBonito(s.telefono || datos.telefono)) +
       (datos.habitacion ? filaDato("Habitación", s.habitacion || datos.habitacion) : "") +
       filaDato("Método de pago", pagoTexto(s.forma_pago || datos.forma_pago)) +
+      (datos.pago_intent_id ? filaDato("Pago", "Pagado en línea con tarjeta") : "") +
       (datos.facturacion ? filaDato("Facturación", "Sí, con factura") : "") +
       filaDato(datos.por_cotizar ? "Precio" : "Precio final",
         datos.por_cotizar ? "Por cotizar: se lo confirmamos a su teléfono"
@@ -2072,9 +2137,9 @@ var LEGAL = {
     cuerpo:
       "<p>Al crear su cuenta y usar Clientes · Camino Real Polanco usted acepta estos términos.</p>" +
       "<h4>Qué ofrece esta web</h4>" +
-      "<p>Reservar traslados con los choferes del rol del hotel —a un destino, por hora o a eventos—, ver su historial y volver a reservar. No es una tienda: en esta web no se realizan pagos.</p>" +
+      "<p>Reservar traslados con los choferes del rol del hotel —a un destino, por hora o a eventos—, ver su historial y volver a reservar. Si elige tarjeta, el cobro del traslado se realiza en línea de forma segura mediante Stripe; no guardamos los datos de su tarjeta.</p>" +
       "<h4>Precios de traslado</h4>" +
-      "<p>El precio que se muestra antes de confirmar es el precio final del traslado, con las tarifas reales del hotel y sin cargos ocultos. Usted paga según el método que elija al reservar: tarjeta, transferencia, efectivo o cargo a habitación (este último requiere su número de habitación). El servicio por hora cuesta $550 por hora en Sedán y $850 en SUV, mínimo 2 horas y máximo 10 horas por servicio; puede reservarlo para el mismo día eligiendo día y hora de inicio. Si su destino no aparece en la lista, use la opción Cotizar: le confirmamos el precio a su teléfono antes del servicio.</p>" +
+      "<p>El precio que se muestra antes de confirmar es el precio final del traslado, con las tarifas reales del hotel y sin cargos ocultos. Usted paga según el método que elija al reservar: tarjeta en línea al confirmar, transferencia, efectivo o cargo a habitación (este último requiere su número de habitación). El servicio por hora cuesta $550 por hora en Sedán y $850 en SUV, mínimo 2 horas y máximo 10 horas por servicio; puede reservarlo para el mismo día eligiendo día y hora de inicio. Si su destino no aparece en la lista, use la opción Cotizar: le confirmamos el precio a su teléfono antes del servicio.</p>" +
       "<h4>Disponibilidad</h4>" +
       "<p>Los traslados están sujetos a disponibilidad del rol de choferes. Si algo no puede prestarse, se le informa y la reserva puede cancelarse sin costo.</p>" +
       "<h4>Sin suscripción</h4>" +
