@@ -456,12 +456,14 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
 </style>
 <style id="camino-real-nav-abajo">
 /* Barra como TROBBU: grande, limpia, solida, pildora verde, etiquetas completas */
-body{padding-top:calc(104px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.envoltura{padding-top:26px}
+.saludo{margin-bottom:18px}
 #vista-panel,#vista-acceso{padding-bottom:48px}
 #btn-confirmar-chofer{margin-bottom:28px}
-#nav-secciones{position:fixed;left:50%;transform:translateX(-50%);bottom:auto;
- top:calc(12px + env(safe-area-inset-top,0px));z-index:80;
- width:min(860px,calc(100vw - 20px));margin:0;padding:10px;gap:6px;
+#nav-secciones{position:sticky;left:auto;right:auto;transform:none;bottom:auto;
+ top:calc(10px + env(safe-area-inset-top,0px));z-index:80;
+ width:100%;max-width:min(860px,calc(100vw - 40px));margin:0 auto 22px;padding:10px;gap:6px;box-sizing:border-box;
  display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;overflow-x:auto;overflow-y:hidden;
  scroll-snap-type:x proximity;scroll-padding-inline:8px;scroll-behavior:smooth;
  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
@@ -483,8 +485,9 @@ footer.pie{padding-bottom:24px}
 #cookies{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #avisos-cuenta #push-avisos{position:static!important}
 @media(max-width:620px){
- body{padding-top:calc(100px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
- #nav-secciones{left:12px;right:12px;transform:none;width:auto;padding:8px;gap:4px;top:calc(10px + env(safe-area-inset-top,0px));bottom:auto}
+ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+ .envoltura{padding-inline:14px}
+ #nav-secciones{left:auto;right:auto;transform:none;width:100%;max-width:calc(100vw - 28px);margin:0 auto 20px;padding:8px;gap:4px;top:calc(8px + env(safe-area-inset-top,0px));bottom:auto}
  #nav-secciones button{min-height:56px;padding:0 20px;font-size:15px}
  #toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 }
