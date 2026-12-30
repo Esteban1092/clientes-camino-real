@@ -558,7 +558,18 @@ footer.pie{padding-bottom:8px}
           <div class="otp" id="otp-login" role="group" aria-label="Código de acceso de 6 dígitos"></div>
         </div>
         <button class="btn btn-oro btn-ancho" type="submit" id="btn-login">Entrar</button>
+        <p class="legal-pie"><button type="button" id="btn-olvide">Olvidé mi código</button></p>
+        <p class="ayuda" id="olvide-estado" style="text-align:center"></p>
         <p class="legal-pie">¿Primera vez aquí? Cree su cuenta en la pestaña de arriba; toma menos de un minuto.</p>
+      </form>
+
+      <form class="form-acceso" id="form-recuperar" novalidate>
+        <h3>Elija su código nuevo</h3>
+        <p class="sub">Escriba un código nuevo de 6 dígitos para su cuenta.</p>
+        <div class="aviso-form" id="aviso-recuperar" role="alert"></div>
+        <div class="campo"><label>Código nuevo de 6 dígitos</label>
+          <div class="otp" id="otp-recuperar" role="group" aria-label="Código nuevo de 6 dígitos"></div></div>
+        <button class="btn btn-oro btn-ancho" type="submit" id="btn-recuperar">Guardar código nuevo</button>
       </form>
 
       <form class="form-acceso" id="form-registro" novalidate>
@@ -2165,9 +2176,35 @@ $("btn-cookies").addEventListener("click", function(){
   $("cookies").classList.remove("visible");
 });
 
+/* ---------- recuperar código ---------- */
+var otpRecuperar = null, tokenRecuperar = null;
+$("btn-olvide").addEventListener("click", function(){
+  var correo = $("login-correo").value.trim();
+  if (!correo || correo.indexOf("@") < 0) { aviso("aviso-login", "Escriba su correo arriba y toque Olvidé mi código."); $("login-correo").focus(); return; }
+  $("olvide-estado").textContent = "Enviando enlace…";
+  api("cliente_recuperar_solicitar", {correo: correo}).then(function(res){
+    $("olvide-estado").textContent = (res && res.estado) || "Si el correo está registrado, le enviamos un enlace. Revise también spam.";
+  }).catch(function(err){ $("olvide-estado").textContent = err.message; });
+});
+$("form-recuperar").addEventListener("submit", function(e){
+  e.preventDefault();
+  var codigo = otpRecuperar ? otpRecuperar.valor() : "";
+  if (codigo.length !== 6) { aviso("aviso-recuperar", "Complete su código nuevo de 6 dígitos."); return; }
+  if (codigoDebil(codigo)) { aviso("aviso-recuperar", "Ese código es muy fácil. Evite 123456 o dígitos repetidos."); return; }
+  cargando($("btn-recuperar"), true, "Guardando…");
+  api("cliente_recuperar_cambiar", {token: tokenRecuperar, codigo_nuevo: codigo}).then(function(res){
+    cargando($("btn-recuperar"), false);
+    if (res && res.ok) { toast("Código actualizado. Inicie sesión con su código nuevo.");
+      $("form-recuperar").classList.remove("activa"); mostrarPestana("login");
+      try { history.replaceState(null, "", window.location.pathname); } catch (e2) {}
+    } else aviso("aviso-recuperar", (res && res.estado) || "No pudimos cambiar el código.");
+  }).catch(function(err){ cargando($("btn-recuperar"), false); aviso("aviso-recuperar", err.message); });
+});
+
 /* ---------- arranque ---------- */
 otpLogin = crearOTP($("otp-login"), function(){ intentarLogin(); });
 otpRegistro = crearOTP($("otp-registro"), null);
+otpRecuperar = crearOTP($("otp-recuperar"), null);
 
 (function iniciar(){
   var hoy = hoyISO();
@@ -2183,6 +2220,12 @@ otpRegistro = crearOTP($("otp-registro"), null);
   $("cookies").classList.add("visible");
 
   var params = new URLSearchParams(window.location.search);
+  tokenRecuperar = params.get("recuperar");
+  if (tokenRecuperar) {
+    $("form-login").classList.remove("activa");
+    $("form-registro").classList.remove("activa");
+    $("form-recuperar").classList.add("activa");
+  }
   var token = params.get("verificar");
   var promesaVerificacion = Promise.resolve();
   if (token) {
