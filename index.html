@@ -456,28 +456,32 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
 </style>
 <style id="camino-real-nav-abajo">
 /* Navegacion inferior flotante estilo iPhone: pildoras deslizables con el dedo, sin encimarse */
-body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+#vista-panel,#vista-acceso{padding-bottom:36px}
 #nav-secciones{position:fixed;left:50%;transform:translateX(-50%);top:auto;
- bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;
- width:min(640px,calc(100% - 20px));margin:0;padding:6px;gap:6px;
+ bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;
+ width:min(720px,calc(100% - 16px));margin:0;padding:10px;gap:10px;
  display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
- scroll-snap-type:x proximity;scroll-padding-inline:6px;
+ scroll-snap-type:x proximity;scroll-padding-inline:10px;
  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
- touch-action:pan-x;scrollbar-width:none;cursor:grab;
- background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05)),rgba(7,38,30,.76)}
+ touch-action:pan-x;scrollbar-width:none;cursor:grab;border-radius:34px;
+ background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06)),rgba(6,34,27,.92);
+ box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28)}
 #nav-secciones::-webkit-scrollbar{display:none;width:0;height:0}
 #nav-secciones:active{cursor:grabbing}
 #nav-secciones button{flex:0 0 auto;scroll-snap-align:center;min-width:max-content;
- padding:12px 18px;font-size:.92rem;line-height:1;white-space:nowrap;text-align:center}
-.eventos-mas{margin-bottom:28px}
-footer.pie{padding-bottom:8px}
-#toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-#cookies{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ min-height:64px;padding:18px 28px;font-size:1.06rem;font-weight:700;line-height:1.1;
+ white-space:nowrap;text-align:center}
+#nav-secciones button.activa{transform:none}
+.eventos-mas{margin-bottom:36px}
+footer.pie{padding-bottom:24px}
+#toast{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+#cookies{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
 #avisos-cuenta #push-avisos{position:static!important}
 </style>
 <style id="camino-real-toast-pro">
 /* Toast pro estilo iPhone: tarjeta glass, no ovalo */
-#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 28px));max-width:440px;
+#toast{bottom:calc(132px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 28px));max-width:440px;
  padding:13px 16px 13px 13px;border-radius:22px;text-align:left;pointer-events:auto;cursor:pointer;
  display:flex;align-items:center;gap:12px;
  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05)),rgba(8,42,33,.78);
