@@ -456,20 +456,21 @@ nav .activa,nav .activo,nav [aria-current="page"],.nav-secciones button.activa,.
 </style>
 <style id="camino-real-nav-abajo">
 /* Barra como TROBBU: grande, limpia, solida, pildora verde, etiquetas completas */
-body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
-#vista-panel,#vista-acceso{padding-bottom:36px}
-#nav-secciones{position:fixed;left:50%;transform:translateX(-50%);top:auto;
- bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80;
+body{padding-top:calc(104px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+#vista-panel,#vista-acceso{padding-bottom:48px}
+#btn-confirmar-chofer{margin-bottom:28px}
+#nav-secciones{position:fixed;left:50%;transform:translateX(-50%);bottom:auto;
+ top:calc(12px + env(safe-area-inset-top,0px));z-index:80;
  width:min(860px,calc(100vw - 20px));margin:0;padding:10px;gap:6px;
  display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;overflow-x:auto;overflow-y:hidden;
- scroll-snap-type:x proximity;scroll-padding-inline:10px;scroll-behavior:smooth;
+ scroll-snap-type:x proximity;scroll-padding-inline:8px;scroll-behavior:smooth;
  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
  touch-action:pan-x;scrollbar-width:none;cursor:grab;border-radius:999px;
  background:#f7f0dd;border:1px solid rgba(198,161,91,.45);
  box-shadow:0 22px 50px rgba(0,0,0,.42)}
 #nav-secciones::-webkit-scrollbar{display:none;width:0;height:0}
 #nav-secciones:active{cursor:grabbing}
-#nav-secciones button{flex:0 0 auto;scroll-snap-align:center;min-width:max-content;
+#nav-secciones button{flex:0 0 auto;scroll-snap-align:start;min-width:max-content;
  min-height:58px;padding:0 24px;font-size:15px;font-weight:800;line-height:1;
  white-space:nowrap;text-align:center;color:#173b2c;background:transparent;border:0;border-radius:999px;
  display:inline-flex;align-items:center;justify-content:center}
@@ -478,14 +479,14 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
  box-shadow:0 12px 26px rgba(23,97,60,.38)}
 .eventos-mas{margin-bottom:36px}
 footer.pie{padding-bottom:24px}
-#toast{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
-#cookies{bottom:calc(114px + env(safe-area-inset-bottom,0px))}
+#toast{bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+#cookies{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #avisos-cuenta #push-avisos{position:static!important}
 @media(max-width:620px){
- body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
- #nav-secciones{left:8px;right:8px;transform:none;width:auto;padding:8px;gap:4px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ body{padding-top:calc(100px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+ #nav-secciones{left:12px;right:12px;transform:none;width:auto;padding:8px;gap:4px;top:calc(10px + env(safe-area-inset-top,0px));bottom:auto}
  #nav-secciones button{min-height:56px;padding:0 20px;font-size:15px}
- #toast{bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+ #toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 <style id="camino-real-toast-pro">
@@ -1324,8 +1325,29 @@ function irASeccion(nombre){
   if (nombre === "eventos") cargarEventos();
   var navSec = $("nav-secciones");
   var activa = navSec.querySelector("button.activa");
-  if (activa) navSec.scrollTo({left: activa.offsetLeft - (navSec.clientWidth - activa.offsetWidth) / 2, behavior:"smooth"});
+  if (activa) {
+    var maxScroll = Math.max(0, navSec.scrollWidth - navSec.clientWidth);
+    var destino = activa.offsetLeft - 8;
+    if (activa !== navSec.querySelector("button")) {
+      destino = activa.offsetLeft - (navSec.clientWidth - activa.offsetWidth) / 2;
+    }
+    destino = Math.max(0, Math.min(maxScroll, destino));
+    navSec.scrollTo({left: destino, behavior:"smooth"});
+  }
 }
+function navActivaVisible(){
+  var navSec = $("nav-secciones");
+  if (!navSec) return;
+  var activa = navSec.querySelector("button.activa");
+  if (!activa || activa === navSec.querySelector("button")) { navSec.scrollLeft = 0; return; }
+  var izquierda = activa.offsetLeft - navSec.scrollLeft;
+  var derecha = izquierda + activa.offsetWidth;
+  if (izquierda < 8) navSec.scrollLeft = Math.max(0, activa.offsetLeft - 8);
+  else if (derecha > navSec.clientWidth - 8) navSec.scrollLeft = activa.offsetLeft + activa.offsetWidth - navSec.clientWidth + 8;
+}
+window.addEventListener("load", navActivaVisible);
+window.addEventListener("resize", navActivaVisible);
+requestAnimationFrame(navActivaVisible);
 $("nav-secciones").addEventListener("click", function(e){
   var b = e.target.closest("button[data-seccion]");
   if (b) irASeccion(b.dataset.seccion);
